@@ -2,7 +2,7 @@
  "cardClosedByTouch": true,
  "bucketOpen": true,
  "lexOpen": true,
- "settingsOpen": false,
+ "settingsOpen": true,
  "settingsClosed": true,
  "afterUiState": "Waiting"
 }

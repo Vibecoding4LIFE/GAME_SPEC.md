@@ -275,7 +275,13 @@ for (const proj of ['desktop', 'iphone', 'android-quer']) {
     // Raster in der Drill-Szene MIT HUD (Overlay aus): Läufe müssen Vielfache des Weltzooms in Gerätepixeln sein
     await f.evaluate(() => { const o = document.getElementById('overlay'); if (o) o.style.display = 'none'; });
     await sleep(page, 100);
-    const cv = await f.evaluate(() => { const r = (document.querySelector('#game canvas') as HTMLCanvasElement).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+    // nur die Spielfläche (Layout-Offset, Gerätepixel) – der Rand außerhalb gehört nicht zum Spielraster
+    const cv = await f.evaluate(() => {
+      const r = (document.querySelector('#game canvas') as HTMLCanvasElement).getBoundingClientRect();
+      const l = (window as unknown as { __KK: { layout: { offsetX: number; offsetY: number; gameWidth: number; gameHeight: number; deviceZoom: number } } }).__KK.layout;
+      const d = window.devicePixelRatio;
+      return { x: r.x + l.offsetX / d, y: r.y + l.offsetY / d, w: (l.gameWidth * l.deviceZoom) / d, h: (l.gameHeight * l.deviceZoom) / d };
+    });
     const fe = await page.locator('#game').boundingBox();
     const png = (await page.screenshot({ scale: 'device' })).toString('base64');
     await f.evaluate(() => { const o = document.getElementById('overlay'); if (o) o.style.display = ''; });
@@ -355,7 +361,7 @@ test('Kleinkram: Schillernd in Eimer/Lexikon, Nachtwasser, UI bedienbar (Desktop
   out.bucketRows = await f.locator('.bk__row').count();
   await sleep(page, 400);
   await page.screenshot({ path: `${OUT}/ui-eimer-schillernd.png` });
-  await f.locator('.ui-dialog__close').first().click();
+  await f.locator('.ui-dialog__close:visible').first().click();
   await sleep(page, 400);
   out.bucketClosedByButton = !(await f.locator('.bk__list').isVisible().catch(() => false));
   // Lexikon
@@ -376,7 +382,7 @@ test('Kleinkram: Schillernd in Eimer/Lexikon, Nachtwasser, UI bedienbar (Desktop
   out.settingsOpen = await f.locator('.dbg').isVisible().catch(() => false);
   await page.screenshot({ path: `${OUT}/ui-einstellungen.png` });
   await f.locator('#dbg-time').selectOption({ index: 3 }).catch((e) => { out.settingsErr = String(e); });
-  await f.locator('.ui-dialog__close').first().click().catch(() => page.keyboard.press('Escape'));
+  await f.locator('.ui-dialog__close:visible').first().click().catch(() => page.keyboard.press('Escape'));
   await sleep(page, 400);
   out.settingsClosed = !(await f.locator('.dbg').isVisible().catch(() => false));
   writeFileSync(`${OUT}/klein-ui-desktop.json`, JSON.stringify(out, null, 1));
@@ -422,7 +428,7 @@ test('UI per Touch im iframe (iPhone): Fang-Karte, Eimer, Lexikon, Einstellungen
   await sleep(page, 500);
   out.bucketOpen = await f.locator('.bk__list, .bk__empty').first().isVisible().catch(() => false);
   await page.screenshot({ path: `${OUT}/ui-iphone-eimer.png` });
-  await tapEl('.ui-dialog__close').catch(() => undefined);
+  await tapEl('.ui-dialog__close:visible').catch(() => undefined);
   await sleep(page, 500);
   await tapEl('.hud__btn', 0);
   await sleep(page, 500);
@@ -431,13 +437,13 @@ test('UI per Touch im iframe (iPhone): Fang-Karte, Eimer, Lexikon, Einstellungen
   await tapEl('.lx__cell[data-id="F010"]').catch(() => undefined);
   await sleep(page, 500);
   await page.screenshot({ path: `${OUT}/ui-iphone-lexikon-eintrag.png` });
-  await tapEl('.ui-dialog__close').catch(() => undefined);
+  await tapEl('.ui-dialog__close:visible').catch(() => undefined);
   await sleep(page, 500);
   await tapEl('.hud__btn', 2);
   await sleep(page, 500);
   out.settingsOpen = await f.locator('.dbg').isVisible().catch(() => false);
   await page.screenshot({ path: `${OUT}/ui-iphone-einstellungen.png` });
-  await tapEl('.ui-dialog__close').catch(() => undefined);
+  await tapEl('.ui-dialog__close:visible').catch(() => undefined);
   await sleep(page, 500);
   out.settingsClosed = !(await f.locator('.dbg').isVisible().catch(() => false));
   // danach noch ein Wurf per Touch: Spiel reagiert weiter

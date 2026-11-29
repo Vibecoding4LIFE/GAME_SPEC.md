@@ -15,14 +15,8 @@
  "cssPerHudPx": 1.3333333333333333,
  "hudFont10pxInCss": 13.3,
  "rasterDrillMitHud": {
-  "runs": 82285,
-  "bad": 504,
-  "samples": [
-   "Z 88: 1px @4",
-   "Z 88: 1px @5",
-   "Z 88: 1px @1164",
-   "Z 88: 1px @1165",
-   "Z 91: 1px @3"
-  ]
+  "runs": 80147,
+  "bad": 0,
+  "samples": []
  }
 }

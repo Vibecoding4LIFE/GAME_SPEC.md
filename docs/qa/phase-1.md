@@ -118,3 +118,171 @@ Prüfer: qa-pruefer (hat den Code nicht geschrieben). Datum: 28.11.2026. Geprüf
 **Gesamturteil: nicht abgenommen – wegen eines kritischen Befunds (K-1).** Alle anderen Abnahmepunkte sind bestanden oder
 haben nur kleine Auflagen. Wenn K-1 behoben und M-2 nachjustiert ist, empfehle ich die Abnahme. Für die Nachprüfung genügt
 `tests/qa/phase1-spiel.qa.ts` (Gegenprobe + Screenshots bei `telegraph:*`).
+
+---
+
+# 2. Abnahme (Nachprüfung) – 29.11.2026
+
+Prüfer: qa-pruefer (hat den Code nicht geschrieben). Geprüfter Stand: Commit `4e9a595` (Code-Änderungen seit der
+1. Abnahme in `ae30d6c`…`18c1d15`, u. a. `src/game/drill.ts`, `src/scenes/welt/FishLayer.ts`, `Hud.ts`, `hudLayout.ts`,
+`Backdrop.ts`, `Data/balancing.csv`), dazu UI-Feinschliff und Phase-2-Startmenü. Prüfskripte (neu, nur QA):
+`tests/qa/phase1-nachpruefung.qa.ts` (Browser, iframe-Harness), `tests/qa/gegenprobe-logik.qa.test.ts` +
+`tests/qa/vitest.qa.config.ts` (Logik-Simulation). Alle Ergebnisse unter `docs/qa/phase-1/abnahme2/`.
+
+Aufruf (vom Repo-Wurzelverzeichnis!): `npx playwright test -c tests/qa/playwright.qa.config.ts phase1-nachpruefung`
+bzw. `npx vitest run -c tests/qa/vitest.qa.config.ts`.
+
+## A. Befehle
+
+| Befehl | Ergebnis | Beweis |
+|---|---|---|
+| `npm run build` | **bestanden** (Exit 0) | prebuild: `Test Files 28 passed · Tests 341 passed`; `index-*.js` 1 827 kB (gzip 500 kB), Supabase lazy in eigenem Chunk |
+| `npm run lint` | **bestanden** (Exit 0) | ESLint + `tsc --noEmit` ohne Meldung (inkl. der neuen QA-Dateien) |
+| `npm test` | **bestanden** | `Test Files 28 passed (28) · Tests 341 passed (341)` |
+| `npm run test:e2e -- --workers=2` | **bestanden** (Exit 0) | `47 passed, 53 skipped (11,0 min)`, 0 fehlgeschlagen; darunter `telegraph.spec.ts` (4,2 min), iframe Tastatur/Touch, Pixelraster, 13 Verhaltensarten, Raum-Tests (Phase 2) |
+| Konsole | **ohne Fehler** | alle E2E- und QA-Tests prüfen `console.error`/`pageerror` (nur SwiftShader-„GPU stall“ ausgeblendet) |
+
+Hinweis: `npm run test:e2e` überschreibt die eingecheckten Entwickler-Bilder `docs/qa/phase-1/telegraph-*.png`,
+`feedback-*.png` und `drill.webm`. Ich habe sie danach per `git checkout` auf den committeten Stand zurückgesetzt.
+
+## B. K-1 Vorwarnungen (D 1.7) – jede selbst ausgelöst
+
+Methode: im sandboxed iframe (Desktop 1280×720 → Weltzoom 1, iPhone 13 hochkant → Weltzoom 2 Gerätepixel), Fisch/Verhalten
+per Debug-Hook, Autopilot drillt. **(a) Echtzeit:** sobald `telegraph` gesetzt ist, 3 Bilder ohne Anhalten
+(`k1-<gerät>-<verhalten>-live0..2.png`). **(b) angehalten:** Hook `freezeAtTelegraph`, 350 ms Animation
+(`k1-<gerät>-<verhalten>-frozen.png`). Alle 22 Serien erreicht (`k1-desktop.json`, `k1-iphone.json`). Ausschnitte
+vergrößert angesehen; verglichen mit `telegraph-*.png` des Entwicklers (dort Seite direkt, Zoom 2, nur angehalten).
+
+| Verhalten | Spec-Vorwarnung | Im Bild? | Eindeutig erkennbar? |
+|---|---|---|---|
+| Zappler | Schatten zittert | ja (±2 px alle 40 ms, nur in Bewegung sichtbar) | ja, als Zittern; 0,3 s |
+| Sprinter | Schatten dreht sich, Wasserstreifen | ja: 3 weiße Streifen + Wenden | **ja** (Desktop und iPhone) |
+| Taucher | Blasen steigen auf | ja, aber Blasen-Sprites ≈ 3–4 Spielpixel, hellblau auf Türkis | **schwach**: Ist der Fisch nahe der Oberfläche (häufig, sobald eingeholt), platzen die Blasen sofort (`ny <= surf+2`) → praktisch unsichtbar (`k1-desktop-taucher-*`). In tiefem Wasser gut sichtbar (`klein-iphone-taucher-tauchgang-0.png`). Auf Touch erscheint zusätzlich der rote Knopf „Hochreißen!“ schon in der Vorwarnung – auf dem PC fehlt dieses Zweitsignal |
+| Springer | Wasser wölbt sich, Schatten steigt | ja: weißer Schaumbuckel 24×5 px | ja (liegt oft über dem Fischrücken, wirkt dann wie ein weißer Streifen) |
+| Zickzack | Pfeil blinkt | ja (HUD-Pfeil aus/an alle 70 ms, 0,25 s) | **schwach**: Der Pfeil pulsiert ohnehin dauernd gelb/orange; 0,25 s Blinken (≈ 2 Takte) ist davon kaum zu unterscheiden. In keinem der 3 Echtzeitbilder war der Pfeil gerade aus |
+| Trickser | einzelnes Flossenzucken 0,4 s vorher | ja: Fisch wendet für 30 % der Vorwarnung (0,12 s) und hebt sich 1 px | vorhanden, bewusst subtil. Achtung: im **angehaltenen** Entwicklerbild bleibt das Zucken dauerhaft stehen – in Echtzeit sind es ≈ 7 Bilder bei 60 Hz |
+| Versteckspieler | Schatten steuert auf Deckung, Deckung blinkt | ja: roter 2-px-Rahmen um das Kraut, Fisch zieht hin | **ja**, sehr deutlich |
+| Aufbläher | Fisch wird rund (+ Quietschen) | ja: Silhouette pulsiert auf doppelte Höhe | **ja**. Ton fehlt (K-5, Platzhalter) |
+| Stromer | blaue Funken | ja: 10 Funken (2×2-px-Zickzack) um den Fisch | **ja**; Balken flackert während des Stoßes |
+| Blinker | Fisch wird durchsichtig (+ Glöckchen) | ja: Alpha 0,6 → 0,3 | **ja**; Ton fehlt (K-5), Vibration/Rand-Puls vorhanden |
+| Hitzkopf | Schnur glüht orange | ja, ab 1/3 Hitze orange, ab 2/3 rot-orange | ja (frozen); bei niedriger Hitze noch weiß. Nur W5-relevant |
+
+**Urteil K-1: behoben.** Alle 11 Vorwarnungen sind im Bild vorhanden, 8 davon klar erkennbar. Restpunkte Taucher
+(PC, Fisch nahe Oberfläche) und Zickzack sind keine fehlenden Vorwarnungen mehr, sondern Lesbarkeit → **M-4**.
+
+## C. M-2 Gegenprobe (falsche Reaktion wird bestraft)
+
+**Browser** (Tastatur im iframe, Desktop; `m2-gegenprobe-browser.json`), je Verhaltensart 3× naiv (Spannung mittig, nie
+lenken, nie hochreißen, keine Reaktion auf Vorwarnung, Hänger im Takt lösen), 3× meine Strategie aus der 1. Abnahme, 1× immer kurbeln:
+
+| Verhalten | naiv | gut | immer kurbeln |
+|---|---|---|---|
+| Zappler | 3/3 gefangen | 3/3 | Riss |
+| Sprinter | **0/3** (Riss nach 2,3 s) | 3/3 (≈ 20 s) | Riss |
+| Taucher | **0/3** (Riss 2,3 s) | 3/3 (≈ 19 s) | Riss |
+| Springer | **0/3** (abgeschüttelt) | 3/3 | Riss |
+| Zickzack | 3/3 gefangen (10 s) | 3/3 (10 s) | Riss |
+| Trickser | **0/3** (Riss ≈ 5 s) | 3/3 | Riss |
+| Versteckspieler | 3/3 gefangen, aber mit Hänger (11,5–13 s statt 10 s) | 3/3 | Riss |
+| Aufbläher | **0/3** (Riss 2,4 s) | 3/3 | Riss |
+| Stromer | **0/3** (Riss 2,4 s) | 3/3 | Riss |
+| Blinker | 3/3 | 3/3 | Riss |
+| Hitzkopf | 3/3 | 3/3 | Riss |
+
+**Logik** (30 Seeds, Seeds 1–3 einzeln, typischer W1-Fisch und F004; `gegenprobe-logik.json`): identisches Bild –
+naiv 0/30 bei Sprinter, Taucher, Springer, Trickser, Aufbläher, Stromer; gut 30/30 bei allen 13; immer kurbeln 0/30 bei allen 13.
+
+Bewertung je Art: Bei Zappler, Blinker, Hitzkopf (und Ruhig/Brocken) **ist** „Spannung mittig halten“ laut D 1.7 die
+richtige Reaktion – dort ist „naiv gewinnt“ korrekt; falsch = immer kurbeln verliert 100 %. Versteckspieler: die Strafe
+ist laut Spec der Hänger, der kommt (Hänger ohne Tippen löst sich nie, s. K-12). **Zickzack** bleibt ohne Strafe:
+nie lenken 30/30 und sogar **falsch herum lenken 3/3 gefangen** (11,1 s statt 10 s, `gegenprobe-logik-zusatz.json`).
+
+Zusatz Reaktionszeit (`gegenprobe-logik-reaktion-vorwarnung.json`, Spieler reagiert X s nach Beginn der Vorwarnung):
+Sprinter/Taucher/Stromer/Aufbläher verzeihen ≥ 0,5 s; Springer bis 0,3 s (0,35 s: 13/20, 0,4 s: 0/20); **Trickser nur
+bis 0,15 s** (0,25 s: 0/20), wenn man in der Schein-Müdigkeit „gierig“ mittig kurbelt. Menschliche Reaktion liegt bei
+0,25–0,35 s, das Zucken ist 0,12 s sichtbar → auf die Vorwarnung selbst kann man beim Trickser praktisch nicht
+rechtzeitig reagieren; es hilft nur, in jeder Müdigkeitsphase vorsorglich die Spannung zu senken → **M-6**.
+
+**Urteil M-2: behoben** für Taucher, Trickser, Aufbläher (die Befunde der 1. Abnahme) sowie Sprinter und Stromer; die
+richtige Strategie fängt weiterhin 100 %. **Nicht erfüllt** für Zickzack → **M-5**.
+
+## D. M-3 HUD-Größe (Vorschau-Größe, iframe mit 28-px-Kopfleiste)
+
+| Gerät | Weltzoom (Gerätepx) | HUD-Zoom | CSS-px je Welt-/HUD-Pixel | HUD-Schrift 10 px → CSS | Raster im Drill mit HUD |
+|---|---|---|---|---|---|
+| Desktop 1280×720 (iframe 1280×692, dpr 1) | 1 | 2 | 1 / **2** | **20 px** | 55 572 Läufe, **0 falsch** |
+| iPhone 13 hochkant (390×636, dpr 3) | 2 | 4 | 0,67 / **1,33** | **13,3 px** | 80 147 Läufe, **0 falsch** |
+| Pixel 7 quer (863×332, dpr 2,625) | 2 | 4 | 0,76 / **1,52** | **15,2 px** | 126 938 Läufe, **0 falsch** |
+
+Beweis `m3-*.json`, `m3-*-1..4-*.png`. Vorher (1. Abnahme) ≈ 5 px bzw. 0,67 CSS-px. „Tension“, „Distance“, „Perfect“,
+Tastenhinweise und Kraft-/Tiefenbalken sind jetzt gut lesbar. E2E `qa-pixelraster` grün auf 5 Profilen.
+(Mein erster Lauf meldete Fehler am äußersten Canvas-Rand außerhalb der Spielfläche – das war mein Messfenster, nicht
+das Spiel; Messung danach auf die Spielfläche aus `__KK.layout` begrenzt.)
+
+**Urteil M-3: behoben.** Rest: hochkant ist das Wort „Distance“ rechts abgeschnitten („Distan“,
+`m3-iphone-4-drill.png`) → K-13. Hinweis (keine Abweichung von B3): Die **Welt** bleibt in der Vorschau klein
+(iPhone 0,67 CSS-px je Spielpixel, nutzt 240 von 390 CSS-px Breite, weil 12 Gerätepixel Höhe für Zoom 3 fehlen;
+Desktop 640×360 in 1280×692). Das HUD überdeckt dadurch einen großen Teil der Szene. Entscheidung beim Nutzer (Frage 1).
+
+## E. Kleinkram aus der 1. Abnahme
+
+| # | Status | Beweis |
+|---|---|---|
+| K-4 Schillernd nur in Fang-Karte | **behoben** | Eimer-Vorschaubild in Schillernd-Palette + Chip „Shiny“ (`ui-eimer-schillernd.png`), Lexikon-Detail „3 of 3 stars · Caught shiny“ (`ui-lexikon-schillernd.png`). Rest: `docs/platzhalter.md:7` nennt Schillernd weiter als offenen Phase-1-Platzhalter (veraltet) |
+| K-6 Nachtwasser | **behoben** | Wasserfarbe am selben Punkt Tag `(19,140,144)` → Nacht `(14,43,63)` (`klein-welt-Tag-Sonnig.png`, `klein-welt-Nacht-Sonnig.png`) |
+| K-7 Fisch im Uferhang | **behoben** (Rest K-14) | Tauchgang hochkant: Fisch im Wasser vor dem Hang (`klein-iphone-taucher-tauchgang-0.png`). Die Schnur läuft aber gerade durch das Erdreich |
+| K-8 `as unknown as` in drill.ts | **behoben** | `firstActionCfg()` typisiert; `grep "as unknown as" src/game` leer (nur noch `src/net/host.ts:296`, Phase 2) |
+| K-5 kein Ton | offen (Platzhalter, unverändert) | `sfx.emit('squeak')` neu, aber kein Audio |
+
+## F. UI-Feinschliff – noch bedienbar?
+
+| Prüfung | Ergebnis | Beweis |
+|---|---|---|
+| Startmenü → „Allein angeln“ (Maus + Touch im iframe) | bestanden | alle QA- und E2E-Läufe starten darüber (`pickSolo`) |
+| Fang-Karte (normal + schillernd), „In den Eimer“ per Maus und per Touch | bestanden | `ui-fangkarte.png`, `ui-fangkarte-schillernd.png`, `ui-iphone-fangkarte.png`, `cardClosedByTouch: true` |
+| Eimer öffnen/schließen (Knopf ×), Verkauf | bestanden | `klein-ui-desktop.json` (`bucketRows: 2`, `bucketClosedByButton: true`); Verkauf in E2E |
+| Lexikon öffnen, Eintrag, Esc schließt | bestanden | `ui-lexikon.png`, `lexClosedByEsc: true`, iPhone `lexOpen: true` |
+| Einstellungen (Zahnrad) öffnen, Auswahl ändern, schließen – Maus und Touch | bestanden | `settingsOpen/Closed: true` auf Desktop und iPhone (`ui-einstellungen.png`, `ui-iphone-einstellungen.png`) |
+| Nach den Menüs weiter spielbar per Touch | bestanden | Wurf per Touch → `Waiting` |
+| Touch im iframe (E2E `iframe.spec.ts` auf 4 Handy-Profilen) | bestanden | E2E-Lauf oben |
+
+## G. Stichproben übrige Abnahmepunkte
+
+Wurf/Perfekt/Fehlwurf, Anschlag, 13 Verhaltensarten mit Fang, Fang-Karte, Eimer/Verkauf, Spielstand nach Neuladen,
+Ladebildschirm, Drill-Video, Pixelraster, i18n, Konsole: alle durch den grünen E2E-Lauf (47/47) und meine Läufe oben
+abgedeckt; meine Strategie fing in der Gegenprobe 33/33 Drills (11 Arten × 3). Keine Regression gefunden.
+
+## H. Bugliste (2. Abnahme)
+
+### Kritisch
+keine.
+
+### Mittel
+| # | Datei:Zeile | Befund | Reproduktion |
+|---|---|---|---|
+| M-4 | `src/scenes/welt/FishLayer.ts` (Blasen: `if (ny <= surf + 2) b.life = 0`; Zickzack-Blinken `Hud.ts` `zigTele`), `sceneConfig.ts` `telegraph.arrowBlinkMs` | Zwei Vorwarnungen sind schlecht lesbar: **Taucher** – Blasen klein und kontrastarm, und wenn der gehakte Fisch nahe der Oberfläche ist, sterben sie sofort (auf dem PC gibt es kein Zweitsignal wie den roten Touch-Knopf). **Zickzack** – 0,25 s Blinken des ohnehin dauernd pulsierenden Pfeils ist davon nicht zu unterscheiden. | `k1-desktop-taucher-live*.png`, `k1-desktop-zickzack-live*.png` |
+| M-5 | `src/game/drill.ts` (Zickzack: nur `counterF`) | **Zickzack bestraft falsches Verhalten nicht:** nie lenken 30/30 und 3/3 gefangen, sogar falsch herum lenken 3/3 (nur +1 s). Ziel „falsches Verhalten verliert in ≥ 2/3“ für diese aktive Art nicht erreicht. | `gegenprobe-logik.json`, `gegenprobe-logik-zusatz.json`, Browser `m2-gegenprobe-browser.json` |
+| M-6 | `Data/balancing.csv` `Trickser.telegraphS 0.4`, `fleeTensionLimit 0.4`, `FishLayer` `finFlickShare 0.3` | **Trickser: Reaktionsfenster nach der Vorwarnung ≈ 0,15–0,2 s** (Spannung muss bei Fluchtbeginn ≤ 0,4 sein, das Zucken ist 0,12 s sichtbar). Wer in der Schein-Müdigkeit mittig kurbelt, verliert auch bei sofortiger Reaktion auf das Zucken. Das ist für Menschen kaum schaffbar; spielbar ist nur „bei Müdigkeit immer vorsorglich loslassen“. Vorschlag: Prüfung erst nach z. B. 0,3 s Flucht oder längere Vorwarnung/höhere Grenze. | `gegenprobe-logik-reaktion-vorwarnung.json` |
+
+### Klein
+| # | Datei:Zeile | Befund |
+|---|---|---|
+| K-5 | `src/audio/` | weiter kein Ton (Platzhalter) – Quietschen/Glöckchen fehlen als Vorwarnungs-Teil |
+| K-12 | `src/game/drill.ts` (Hänger `left: Infinity`) | Hänger ohne Tippen löst sich nie und der Fisch entkommt nie (Simulation 240 s „timeout“). Kein Zeitlimit, kein Entkommen – Spieler ohne Taktgefühl steckt fest (Ausweg nur „Einholen“?) |
+| K-13 | `src/scenes/welt/Hud.ts` (Distanz-Beschriftung hochkant) | „Distance“ hochkant rechts abgeschnitten („Distan“) – `m3-iphone-4-drill.png`, `k1-iphone-stromer-live0.png` |
+| K-14 | `src/scenes/welt/Angler.ts` (Schnur) | Beim Tauchen läuft die Schnur gerade durch das Erdreich des Uferhangs (`klein-iphone-taucher-tauchgang-0.png`); außerdem bei schnellem Richtungswechsel zackige Schnur über der Rutenspitze (`k1-desktop-trickser-live0.png`, `k1-desktop-sprinter-live1.png`) |
+| K-15 | `docs/platzhalter.md:7` | Schillernd-Eintrag veraltet |
+| K-16 | `src/scenes/welt/FishLayer.ts` (`setScale(1, scaleY)`) | Aufbläher wird senkrecht ×2 gestreckt. Ganzzahlig, Raster bleibt sauber – B3 sagt aber „Fische nie skalieren“. Bitte als bewusste Ausnahme in `docs/entscheidungen.md` festhalten oder eigenen Aufbläh-Frame nutzen |
+
+## I. Fragen an den Nutzer
+1. Die Welt ist in der Vorschau klein (iPhone 0,67 CSS-px je Spielpixel, Desktop 1×). Das ist B3-konform. Soll das so
+   bleiben, oder darf z. B. ein paar Pixel Rand der 640×360-Szene abgeschnitten werden, damit auf dem iPhone Zoom 3 passt?
+2. Spec-Abweichungen aus der 1. Abnahme (K-9: Ausdauer ×1,5, RO1 20 m, Zonen in Metern) weiter bestätigen.
+
+## J. Gesamturteil 2. Abnahme
+
+**Bestanden, mit Auflagen.** Der kritische Befund K-1 ist behoben (alle 11 Vorwarnungen im Bild, 8 klar erkennbar),
+M-2 ist für alle in der 1. Abnahme genannten Arten behoben, M-3 ist behoben (HUD 13–20 CSS-px Schrift, Pixelraster
+exakt). Build, Lint, 341 Unit-Tests und 47 E2E-Tests sind grün, die Konsole ist fehlerfrei, der UI-Feinschliff hat
+nichts kaputt gemacht. Offene Auflagen (keine davon blockiert Phase 1): M-4 (Taucher/Zickzack-Vorwarnung lesbarer
+machen), M-5 (Zickzack ohne Strafe), M-6 (Trickser-Reaktionsfenster), Klein K-5, K-12 bis K-16.
