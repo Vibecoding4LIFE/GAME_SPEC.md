@@ -35,6 +35,9 @@ export class StartMenu {
   private readonly codeIn: HTMLInputElement;
   private readonly status = h('p', { class: 'net-status', role: 'status', 'aria-live': 'polite' });
   private readonly btns: HTMLButtonElement[];
+  private openedAt = 0;
+  /** Sperrzeit gegen Geister-Klicks nach dem Öffnen (ms); UI-Technik, kein Spielwert */
+  static readonly GHOST_MS = 500;
 
   constructor(cb: StartMenuCallbacks) {
     this.dlg = new Dialog({ title: t('net.menu.title'), className: 'net-menu', closable: false });
@@ -47,9 +50,12 @@ export class StartMenu {
     solo.setAttribute('data-autofocus', '');
     const create = button(t('net.menu.create'), { variant: 'wood', cls: 'net-create' });
     const join = button(t('net.menu.joinGo'), { variant: 'wood', cls: 'net-join' });
-    solo.addEventListener('click', () => cb.onSolo());
-    create.addEventListener('click', () => cb.onCreate(this.name()));
-    const doJoin = () => cb.onJoin(this.name(), this.codeIn.value);
+    // Geister-Klick: Der Start-Tipp auf dem Ladebildschirm erzeugt auf Touch-Geräten danach noch einen Klick an
+    // derselben Stelle – der darf nicht „Raum erstellen“ auslösen. Klicks kurz nach dem Öffnen zählen nicht.
+    const guard = (fn: () => void) => () => { if (performance.now() - this.openedAt >= StartMenu.GHOST_MS) fn(); };
+    solo.addEventListener('click', guard(() => cb.onSolo()));
+    create.addEventListener('click', guard(() => cb.onCreate(this.name())));
+    const doJoin = guard(() => cb.onJoin(this.name(), this.codeIn.value));
     join.addEventListener('click', doJoin);
     this.codeIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
     this.btns = [solo, create, join];
@@ -73,6 +79,7 @@ export class StartMenu {
     this.nameIn.value = d.name;
     if (d.code) this.codeIn.value = d.code;
     this.setStatus(d.status ?? null, false);
+    this.openedAt = performance.now();
     this.dlg.open();
   }
 
@@ -253,7 +260,12 @@ export class NetHud {
   }
 
   mount(parent: HTMLElement): void { parent.append(this.root); }
-  show(hostHint: boolean): void { this.root.hidden = false; this.hint.hidden = !hostHint; }
+  /** `hostHint`: Hinweis an den Host am Handy; im Spiel nach 10 s ausblenden (im Warteraum bleibt er stehen). */
+  show(hostHint: boolean): void {
+    this.root.hidden = false;
+    this.hint.hidden = !hostHint;
+    if (hostHint) setTimeout(() => { this.hint.hidden = true; }, 10_000);
+  }
   hide(): void { this.root.hidden = true; }
   destroy(): void { this.root.remove(); }
   get visible(): boolean { return !this.root.hidden; }

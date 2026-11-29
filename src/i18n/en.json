@@ -626,6 +626,7 @@
   "net.reason.zeitUeberschritten": "Connection lost mid-fight – the fish got away.",
   "net.reason.zuFrueh": "Struck too early!",
   "net.reason.zuSpaet": "Too late – the bait is gone.",
+  "net.reason.zustand": "Reel in first, then cast again.",
   "net.results.backSoon": "Back to the lobby in a moment.",
   "net.results.catches": "{count} catch · {species} species|{count} catches · {species} species",
   "net.results.next": "Continue",

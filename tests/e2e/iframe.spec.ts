@@ -3,9 +3,9 @@
 // (Port 4173). Geprüft werden Tastatur nach dem ersten Klick (inkl. Fokus raus und wieder rein, keine scrollende
 // Elternseite) und Touch mit echten Touch-Ereignissen (CDP) auf allen sichtbaren Knöpfen.
 import { test, expect, type Frame, type Page } from '@playwright/test';
-import { startGame, tapAt, touch, watchConsole } from './helpers';
+import { HARNESS_URL, pickSolo, startGame, tapAt, touch, watchConsole } from './helpers';
 
-const HARNESS = 'http://127.0.0.1:4174/iframe-harness.html';
+const HARNESS = HARNESS_URL;
 
 interface WeltView {
   rodState: string; depthM: number; snag: unknown; input: { mode: string; steer: number; reeling: boolean; sinking: boolean };
@@ -181,6 +181,7 @@ test('Ladebildschirm: Titel groß, Ladebalken, dann „Tippe, um zu starten“',
   // Taste startet auch (PC)
   if (!isMobile) {
     await page.keyboard.press('Enter');
+    await pickSolo(page.mainFrame()); // Startmenü (Phase 2)
     await page.waitForFunction(() => (window as unknown as { __KK?: { welt?: unknown } }).__KK?.welt !== undefined, null, { timeout: 30_000 });
   }
   expect(errors).toEqual([]);

@@ -4,6 +4,7 @@
 // Jeder innere Lauf (nicht am Rand) muss ein Vielfaches von n lang sein. Ein Lauf mit 1 oder 3 px bei n = 2
 // bedeutet: eine Spielpixel-Spalte/-Zeile ist schmaler/breiter als die anderen (nicht pixelgenau).
 import { test, expect } from '@playwright/test';
+import { pickSolo } from './helpers';
 
 interface KK {
   ready: boolean;
@@ -14,7 +15,11 @@ interface KK {
 for (const [name, url] of [['Testbecken', '/?szene=testbecken'], ['Welt 1', '/']] as const) test(`${name}: jedes Spielpixel belegt exakt n×n Gerätepixel`, async ({ page, context }) => {
   await page.goto(url);
   // Welt: Ladebildschirm wartet auf den ersten Tipp (Nutzer-Feedback Phase 1); das Testbecken startet direkt
-  if (url === '/') await page.locator('.ld__prompt').click({ timeout: 30_000 });
+  if (url === '/') {
+    await page.locator('.ld__prompt').click({ timeout: 30_000 });
+    await pickSolo(page.mainFrame()); // Startmenü (Phase 2): „Allein angeln“
+    await page.waitForFunction(() => (window as unknown as { __KK?: { welt?: unknown } }).__KK?.welt !== undefined, null, { timeout: 30_000 });
+  }
   await page.waitForFunction(() => (window as unknown as { __KK?: KK }).__KK?.ready === true, null, { timeout: 30_000 });
   await page.addStyleTag({ content: '#overlay{display:none !important}' });
   await page.waitForTimeout(300);

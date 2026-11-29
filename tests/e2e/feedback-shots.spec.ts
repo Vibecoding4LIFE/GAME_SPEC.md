@@ -2,7 +2,7 @@
 // (Ladebildschirm, Einführung, Wurf mit Perfekt-Bereich, Drill-HUD, schillernde Fang-Karte). Konsole fehlerfrei.
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { closeIntro, watchConsole } from './helpers';
+import { closeIntro, pickSolo, watchConsole } from './helpers';
 
 type Hooks = Record<string, (...a: unknown[]) => unknown>;
 const hook = (page: Page, name: string, ...args: unknown[]) =>
@@ -21,6 +21,7 @@ test('Abnahme-Screenshots (Nutzer-Feedback)', async ({ page }, info) => {
   await page.waitForTimeout(300);
   await shot('1-ladebildschirm');
   await page.locator('.ld__prompt').click();
+  await pickSolo(page.mainFrame());
   await page.waitForFunction(() => (window as unknown as { __KK?: { welt?: unknown } }).__KK?.welt !== undefined, null, { timeout: 30_000 });
   await page.locator('.intro__go').waitFor({ state: 'visible' });
   await page.waitForTimeout(300);

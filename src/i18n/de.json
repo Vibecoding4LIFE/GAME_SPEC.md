@@ -626,6 +626,7 @@
   "net.reason.zeitUeberschritten": "Verbindung im Drill weg – der Fisch ist entkommen.",
   "net.reason.zuFrueh": "Zu früh angeschlagen!",
   "net.reason.zuSpaet": "Zu spät – der Köder ist weg.",
+  "net.reason.zustand": "Erst einholen, dann neu werfen.",
   "net.results.backSoon": "Gleich geht es zurück in den Warteraum.",
   "net.results.catches": "{count} Fang · {species} Arten|{count} Fänge · {species} Arten",
   "net.results.next": "Weiter",

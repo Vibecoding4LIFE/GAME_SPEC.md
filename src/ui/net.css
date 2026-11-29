@@ -51,7 +51,8 @@
 .net-hud > * { pointer-events: auto; }
 .net-hud .net-sky {
   position: absolute; left: 0; right: 0; top: 0; height: 45%; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 196, 64, 0.38), rgba(255, 196, 64, 0));
+  background: linear-gradient(to bottom, rgba(255, 186, 48, 0.55), rgba(255, 196, 64, 0.18) 60%, rgba(255, 196, 64, 0));
+  mix-blend-mode: soft-light;
 }
 .net-hud__top {
   position: absolute; top: max(6px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
@@ -95,7 +96,10 @@
 @media (max-width: 520px) {
   .net-rank { min-width: 0; font-size: var(--fs-xs); }
   .net-feed { font-size: var(--fs-xs); max-width: 44vw; }
-  .net-emotes { bottom: auto; top: max(54px, calc(env(safe-area-inset-top) + 48px)); }
+  .net-emotes { bottom: auto; top: max(54px, calc(env(safe-area-inset-top) + 48px)); flex-wrap: nowrap; gap: 2px; right: 6px; left: auto; transform: none; }
+  .ui-btn.net-emote { font-size: var(--fs-xs); padding: 2px 4px; white-space: nowrap; min-width: 40px; }
+  .net-rank { top: max(104px, calc(env(safe-area-inset-top) + 98px)); }
+  .net-feed { top: max(104px, calc(env(safe-area-inset-top) + 98px)); }
 }
 
 /* ---------------------------------------------------------------- Ergebnis */
