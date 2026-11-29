@@ -2,6 +2,7 @@
 import type { CDPSession, Frame, Page } from '@playwright/test';
 
 /** iframe-Harness (fremder Origin) auf PW_HARNESS_PORT, lädt das Spiel von PW_PORT (siehe playwright.config.ts). */
+// Spiel und Harness brauchen verschiedene Origins: Harness immer 127.0.0.1, Spiel localhost
 export const HARNESS_URL = `http://127.0.0.1:${process.env.PW_HARNESS_PORT ?? 4174}/iframe-harness.html?src=${encodeURIComponent(`http://localhost:${process.env.PW_PORT ?? 4173}/`)}`;
 
 export function watchConsole(page: Page): string[] {

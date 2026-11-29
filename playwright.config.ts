@@ -12,13 +12,14 @@ export default defineConfig({
   timeout: 60_000,
   reporter: [['list']],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: process.env.PW_STATIC ? `http://127.0.0.1:${PORT}` : `http://localhost:${PORT}`,
     trace: 'off',
   },
   webServer: [
     {
-      command: `npx vite preview --port ${PORT} --strictPort`,
-      url: `http://localhost:${PORT}`,
+      // PW_STATIC=1: dist/ statisch ausliefern (Vite 8 erlaubt nur einen `vite preview` je Projekt; parallele Agenten)
+      command: process.env.PW_STATIC ? `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory dist` : `npx vite preview --port ${PORT} --strictPort`,
+      url: process.env.PW_STATIC ? `http://127.0.0.1:${PORT}` : `http://localhost:${PORT}`,
       reuseExistingServer: true,
       timeout: 60_000,
     },
