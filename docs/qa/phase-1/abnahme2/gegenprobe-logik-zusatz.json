@@ -1,0 +1,37 @@
+{
+ "dauer:Zickzack": {
+  "gutS": 10,
+  "naivS": 11.2
+ },
+ "dauer:Versteckspieler": {
+  "gutS": 10,
+  "naivS": 13
+ },
+ "dauer:Zappler": {
+  "gutS": 10.2,
+  "naivS": 11.2
+ },
+ "dauer:Blinker": {
+  "gutS": 10,
+  "naivS": 11.2
+ },
+ "dauer:Ruhig": {
+  "gutS": 10,
+  "naivS": 11.2
+ },
+ "Versteckspieler ohne Tippen": [
+  "timeout@240.0",
+  "timeout@240.0",
+  "timeout@240.0"
+ ],
+ "Zickzack falsch herum gelenkt": [
+  "caught@11.1",
+  "caught@11.1",
+  "caught@11.1"
+ ],
+ "Sprinter falsch herum gelenkt": [
+  "lineBreak@2.3",
+  "lineBreak@2.4",
+  "lineBreak@2.4"
+ ]
+}

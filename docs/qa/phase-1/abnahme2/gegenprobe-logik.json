@@ -1,0 +1,994 @@
+{
+ "typisch": {
+  "Ruhig": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Zappler": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Sprinter": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Taucher": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Springer": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "jumpShake": 30
+    },
+    "first3": [
+     "jumpShake",
+     "jumpShake",
+     "jumpShake"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Zickzack": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Brocken": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Trickser": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Versteckspieler": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Aufblaeher": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Stromer": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Blinker": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Hitzkopf": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  }
+ },
+ "F004": {
+  "Ruhig": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Zappler": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Sprinter": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Taucher": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Springer": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "jumpShake": 30
+    },
+    "first3": [
+     "jumpShake",
+     "jumpShake",
+     "jumpShake"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Zickzack": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Brocken": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Trickser": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Versteckspieler": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Aufblaeher": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Stromer": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Blinker": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  },
+  "Hitzkopf": {
+   "good": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "naive": {
+    "caught": 30,
+    "n": 30,
+    "reasons": {
+     "caught": 30
+    },
+    "first3": [
+     "caught",
+     "caught",
+     "caught"
+    ]
+   },
+   "bad": {
+    "caught": 0,
+    "n": 30,
+    "reasons": {
+     "lineBreak": 30
+    },
+    "first3": [
+     "lineBreak",
+     "lineBreak",
+     "lineBreak"
+    ]
+   }
+  }
+ }
+}
