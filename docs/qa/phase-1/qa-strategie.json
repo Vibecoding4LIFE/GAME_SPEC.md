@@ -3,20 +3,21 @@
   {
    "behavior": "Ruhig",
    "outcome": "caught",
-   "durationS": 9.886,
+   "durationS": 9.884,
    "actions": [],
    "telegraphs": 0,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.56
   }
  ],
  "Zappler": [
   {
    "behavior": "Zappler",
    "outcome": "caught",
-   "durationS": 10.231,
+   "durationS": 10.202,
    "actions": [
+    "spike",
     "spike",
     "spike",
     "spike",
@@ -26,7 +27,7 @@
     "spike",
     "spike"
    ],
-   "telegraphs": 8,
+   "telegraphs": 9,
    "rodUps": 0,
    "snagTaps": 0,
    "maxTension": 0.65,
@@ -37,16 +38,15 @@
   {
    "behavior": "Sprinter",
    "outcome": "caught",
-   "durationS": 22.581,
+   "durationS": 19.281,
    "actions": [
-    "sprint",
     "sprint",
     "sprint"
    ],
-   "telegraphs": 3,
+   "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53,
+   "maxTension": 0.58,
    "shot": "docs/qa/phase-1/qa-verhalten-Sprinter.png"
   }
  ],
@@ -54,7 +54,7 @@
   {
    "behavior": "Taucher",
    "outcome": "caught",
-   "durationS": 17.45,
+   "durationS": 19.186,
    "actions": [
     "dive",
     "dive"
@@ -62,7 +62,7 @@
    "telegraphs": 2,
    "rodUps": 4,
    "snagTaps": 0,
-   "maxTension": 0.55,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Taucher.png"
   }
  ],
@@ -70,14 +70,15 @@
   {
    "behavior": "Springer",
    "outcome": "caught",
-   "durationS": 11.464,
+   "durationS": 13.002,
    "actions": [
+    "jump",
     "jump"
    ],
-   "telegraphs": 1,
+   "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Springer.png"
   }
  ],
@@ -85,19 +86,18 @@
   {
    "behavior": "Zickzack",
    "outcome": "caught",
-   "durationS": 9.975,
+   "durationS": 10.055,
    "actions": [
-    "zigzag",
     "zigzag",
     "zigzag",
     "zigzag",
     "zigzag",
     "zigzag"
    ],
-   "telegraphs": 6,
+   "telegraphs": 5,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.59,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Zickzack.png"
   }
  ],
@@ -105,19 +105,19 @@
   {
    "behavior": "Brocken",
    "outcome": "caught",
-   "durationS": 10.013,
+   "durationS": 10.034,
    "actions": [],
    "telegraphs": 0,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.68
+   "maxTension": 0.67
   }
  ],
  "Trickser": [
   {
    "behavior": "Trickser",
    "outcome": "caught",
-   "durationS": 23.543,
+   "durationS": 23.333,
    "actions": [
     "fake",
     "flee",
@@ -127,7 +127,7 @@
    "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.54,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Trickser.png"
   }
  ],
@@ -135,14 +135,14 @@
   {
    "behavior": "Versteckspieler",
    "outcome": "caught",
-   "durationS": 9.967,
+   "durationS": 10.061,
    "actions": [
     "cover"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.54,
+   "maxTension": 0.56,
    "shot": "docs/qa/phase-1/qa-verhalten-Versteckspieler.png"
   }
  ],
@@ -150,14 +150,14 @@
   {
    "behavior": "Aufblaeher",
    "outcome": "caught",
-   "durationS": 11.977,
+   "durationS": 11.943,
    "actions": [
     "inflate"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Aufblaeher.png"
   }
  ],
@@ -165,14 +165,14 @@
   {
    "behavior": "Stromer",
    "outcome": "caught",
-   "durationS": 10.037,
+   "durationS": 10.049,
    "actions": [
     "shock"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53,
+   "maxTension": 0.6,
    "shot": "docs/qa/phase-1/qa-verhalten-Stromer.png"
   }
  ],
@@ -180,14 +180,14 @@
   {
    "behavior": "Blinker",
    "outcome": "caught",
-   "durationS": 10.009,
+   "durationS": 9.985,
    "actions": [
     "invisible"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53,
+   "maxTension": 0.52,
    "shot": "docs/qa/phase-1/qa-verhalten-Blinker.png"
   }
  ],
@@ -195,12 +195,12 @@
   {
    "behavior": "Hitzkopf",
    "outcome": "caught",
-   "durationS": 9.936,
+   "durationS": 10.012,
    "actions": [],
    "telegraphs": 0,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.47
+   "maxTension": 0.49
   }
  ]
 }

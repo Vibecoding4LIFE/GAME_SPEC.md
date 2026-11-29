@@ -2,38 +2,47 @@
  "Taucher": [
   {
    "behavior": "Taucher",
-   "outcome": "caught",
-   "durationS": 29.086,
+   "outcome": "escaped:lineBreak",
+   "durationS": 7.449,
    "actions": [
-    "dive",
     "dive",
     "dive"
    ],
-   "telegraphs": 3,
+   "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.59
+   "maxTension": 1
   },
   {
    "behavior": "Taucher",
-   "outcome": "caught",
-   "durationS": 28.352,
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.384,
    "actions": [
-    "dive",
-    "dive",
     "dive"
    ],
-   "telegraphs": 3,
+   "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.54
+   "maxTension": 1
+  },
+  {
+   "behavior": "Taucher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
+   "actions": [
+    "dive"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 1
   }
  ],
  "Springer": [
   {
    "behavior": "Springer",
    "outcome": "escaped:jumpShake",
-   "durationS": 1.996,
+   "durationS": 1.98,
    "actions": [],
    "telegraphs": 1,
    "rodUps": 0,
@@ -43,17 +52,17 @@
   {
    "behavior": "Springer",
    "outcome": "escaped:jumpShake",
-   "durationS": 2.008,
+   "durationS": 1.997,
    "actions": [],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.52
+   "maxTension": 0.53
   },
   {
    "behavior": "Springer",
    "outcome": "escaped:jumpShake",
-   "durationS": 2.033,
+   "durationS": 1.982,
    "actions": [],
    "telegraphs": 1,
    "rodUps": 0,
@@ -64,11 +73,10 @@
  "Trickser": [
   {
    "behavior": "Trickser",
-   "outcome": "caught",
-   "durationS": 15.547,
+   "outcome": "escaped:lineBreak",
+   "durationS": 4.682,
    "actions": [
-    "fake",
-    "flee"
+    "fake"
    ],
    "telegraphs": 1,
    "rodUps": 0,
@@ -77,36 +85,34 @@
   },
   {
    "behavior": "Trickser",
-   "outcome": "caught",
-   "durationS": 15.56,
+   "outcome": "escaped:lineBreak",
+   "durationS": 5.531,
    "actions": [
-    "fake",
-    "flee"
+    "fake"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.52
   },
   {
    "behavior": "Trickser",
-   "outcome": "caught",
-   "durationS": 15.579,
+   "outcome": "escaped:lineBreak",
+   "durationS": 5.151,
    "actions": [
-    "fake",
-    "flee"
+    "fake"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.52
   }
  ],
  "Versteckspieler": [
   {
    "behavior": "Versteckspieler",
    "outcome": "caught",
-   "durationS": 11.943,
+   "durationS": 11.515,
    "actions": [
     "cover",
     "cover"
@@ -114,12 +120,12 @@
    "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 3,
-   "maxTension": 0.53
+   "maxTension": 0.52
   },
   {
    "behavior": "Versteckspieler",
    "outcome": "caught",
-   "durationS": 11.481,
+   "durationS": 11.536,
    "actions": [
     "cover",
     "cover"
@@ -127,58 +133,57 @@
    "telegraphs": 2,
    "rodUps": 0,
    "snagTaps": 3,
-   "maxTension": 0.53
+   "maxTension": 0.52
   },
   {
    "behavior": "Versteckspieler",
    "outcome": "caught",
-   "durationS": 11.466,
+   "durationS": 11.435,
    "actions": [
-    "cover",
     "cover"
    ],
-   "telegraphs": 2,
+   "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 3,
-   "maxTension": 0.53
+   "maxTension": 0.52
   }
  ],
  "Aufblaeher": [
   {
    "behavior": "Aufblaeher",
-   "outcome": "caught",
-   "durationS": 11.54,
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
    "actions": [
     "inflate"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.52
   },
   {
    "behavior": "Aufblaeher",
-   "outcome": "caught",
-   "durationS": 11.512,
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.364,
    "actions": [
     "inflate"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.52
   },
   {
    "behavior": "Aufblaeher",
-   "outcome": "caught",
-   "durationS": 11.903,
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
    "actions": [
     "inflate"
    ],
    "telegraphs": 1,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.53
+   "maxTension": 0.51
   }
  ]
 }

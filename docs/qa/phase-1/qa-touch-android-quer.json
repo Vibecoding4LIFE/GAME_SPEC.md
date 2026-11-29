@@ -3,12 +3,12 @@
   {
    "behavior": "Ruhig",
    "outcome": "caught",
-   "durationS": 16.586,
+   "durationS": 12.493,
    "actions": [],
    "telegraphs": 0,
    "rodUps": 0,
    "snagTaps": 0,
-   "maxTension": 0.61
+   "maxTension": 0.52
   }
  ]
 }
