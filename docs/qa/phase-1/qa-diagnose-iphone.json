@@ -1,0 +1,27 @@
+[
+ {
+  "hooked": true,
+  "state": "Reeling",
+  "input": {
+   "mode": "fight",
+   "steer": 0,
+   "reeling": false,
+   "sinking": false
+  }
+ },
+ [
+  "ui-touch has-touch|hidden=false|disp=block|vis=visible|0,0,390x636",
+  "touch__small touch__rodup|hidden=true|disp=none|vis=visible|0,0,0x0",
+  "touch__small touch__steer touch__left|hidden=false|disp=flex|vis=visible|12,552,68x72",
+  "touch__small touch__steer touch__right|hidden=false|disp=flex|vis=visible|88,552,68x72",
+  "touch__cast|hidden=false|disp=block|vis=visible|270,490,108x134"
+ ],
+ {
+  "heldReeling": true,
+  "t": 0.40499999999999997
+ },
+ {
+  "releasedReeling": false,
+  "t": 0.29249999999999987
+ }
+]

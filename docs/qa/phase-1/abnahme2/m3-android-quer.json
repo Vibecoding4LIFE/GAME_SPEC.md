@@ -1,0 +1,22 @@
+{
+ "dpr": 2.625,
+ "inner": [
+  863,
+  332
+ ],
+ "canvasCss": [
+  863,
+  332
+ ],
+ "deviceZoom": 2,
+ "hudZoom": 4,
+ "orientation": "landscape",
+ "cssPerWorldPx": 0.7619047619047619,
+ "cssPerHudPx": 1.5238095238095237,
+ "hudFont10pxInCss": 15.2,
+ "rasterDrillMitHud": {
+  "runs": 126938,
+  "bad": 0,
+  "samples": []
+ }
+}

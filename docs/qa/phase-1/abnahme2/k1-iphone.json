@@ -1,0 +1,90 @@
+{
+ "Zappler": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-zappler-live0.png (telegraph vorher: spike)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-zappler-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-zappler-live2.png (telegraph vorher: spike)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-zappler-frozen.png"
+ },
+ "Sprinter": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-sprinter-live0.png (telegraph vorher: sprint)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-sprinter-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-sprinter-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-sprinter-frozen.png"
+ },
+ "Taucher": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-taucher-live0.png (telegraph vorher: dive)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-taucher-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-taucher-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-taucher-frozen.png"
+ },
+ "Springer": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-springer-live0.png (telegraph vorher: jump)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-springer-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-springer-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-springer-frozen.png"
+ },
+ "Zickzack": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-zickzack-live0.png (telegraph vorher: zigzag)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-zickzack-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-zickzack-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-zickzack-frozen.png"
+ },
+ "Trickser": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-trickser-live0.png (telegraph vorher: flee)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-trickser-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-trickser-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-trickser-frozen.png"
+ },
+ "Versteckspieler": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-versteckspieler-live0.png (telegraph vorher: cover)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-versteckspieler-live1.png (telegraph vorher: cover)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-versteckspieler-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-versteckspieler-frozen.png"
+ },
+ "Aufblaeher": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-aufblaeher-live0.png (telegraph vorher: inflate)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-aufblaeher-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-aufblaeher-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-aufblaeher-frozen.png"
+ },
+ "Stromer": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-stromer-live0.png (telegraph vorher: shock)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-stromer-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-stromer-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-stromer-frozen.png"
+ },
+ "Blinker": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-blinker-live0.png (telegraph vorher: invisible)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-blinker-live1.png (telegraph vorher: null)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-blinker-live2.png (telegraph vorher: null)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-blinker-frozen.png"
+ },
+ "Hitzkopf": {
+  "live": [
+   "docs/qa/phase-1/abnahme2/k1-iphone-hitzkopf-live0.png (telegraph vorher: heat)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-hitzkopf-live1.png (telegraph vorher: heat)",
+   "docs/qa/phase-1/abnahme2/k1-iphone-hitzkopf-live2.png (telegraph vorher: heat)"
+  ],
+  "frozen": "docs/qa/phase-1/abnahme2/k1-iphone-hitzkopf-frozen.png"
+ }
+}

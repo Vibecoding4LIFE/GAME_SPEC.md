@@ -1,0 +1,206 @@
+{
+ "Ruhig": [
+  {
+   "behavior": "Ruhig",
+   "outcome": "caught",
+   "durationS": 9.884,
+   "actions": [],
+   "telegraphs": 0,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.56
+  }
+ ],
+ "Zappler": [
+  {
+   "behavior": "Zappler",
+   "outcome": "caught",
+   "durationS": 10.202,
+   "actions": [
+    "spike",
+    "spike",
+    "spike",
+    "spike",
+    "spike",
+    "spike",
+    "spike",
+    "spike",
+    "spike"
+   ],
+   "telegraphs": 9,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.65,
+   "shot": "docs/qa/phase-1/qa-verhalten-Zappler.png"
+  }
+ ],
+ "Sprinter": [
+  {
+   "behavior": "Sprinter",
+   "outcome": "caught",
+   "durationS": 19.281,
+   "actions": [
+    "sprint",
+    "sprint"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.58,
+   "shot": "docs/qa/phase-1/qa-verhalten-Sprinter.png"
+  }
+ ],
+ "Taucher": [
+  {
+   "behavior": "Taucher",
+   "outcome": "caught",
+   "durationS": 19.186,
+   "actions": [
+    "dive",
+    "dive"
+   ],
+   "telegraphs": 2,
+   "rodUps": 4,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Taucher.png"
+  }
+ ],
+ "Springer": [
+  {
+   "behavior": "Springer",
+   "outcome": "caught",
+   "durationS": 13.002,
+   "actions": [
+    "jump",
+    "jump"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Springer.png"
+  }
+ ],
+ "Zickzack": [
+  {
+   "behavior": "Zickzack",
+   "outcome": "caught",
+   "durationS": 10.055,
+   "actions": [
+    "zigzag",
+    "zigzag",
+    "zigzag",
+    "zigzag",
+    "zigzag"
+   ],
+   "telegraphs": 5,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Zickzack.png"
+  }
+ ],
+ "Brocken": [
+  {
+   "behavior": "Brocken",
+   "outcome": "caught",
+   "durationS": 10.034,
+   "actions": [],
+   "telegraphs": 0,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.67
+  }
+ ],
+ "Trickser": [
+  {
+   "behavior": "Trickser",
+   "outcome": "caught",
+   "durationS": 23.333,
+   "actions": [
+    "fake",
+    "flee",
+    "fake",
+    "flee"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Trickser.png"
+  }
+ ],
+ "Versteckspieler": [
+  {
+   "behavior": "Versteckspieler",
+   "outcome": "caught",
+   "durationS": 10.061,
+   "actions": [
+    "cover"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.56,
+   "shot": "docs/qa/phase-1/qa-verhalten-Versteckspieler.png"
+  }
+ ],
+ "Aufblaeher": [
+  {
+   "behavior": "Aufblaeher",
+   "outcome": "caught",
+   "durationS": 11.943,
+   "actions": [
+    "inflate"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Aufblaeher.png"
+  }
+ ],
+ "Stromer": [
+  {
+   "behavior": "Stromer",
+   "outcome": "caught",
+   "durationS": 10.049,
+   "actions": [
+    "shock"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.6,
+   "shot": "docs/qa/phase-1/qa-verhalten-Stromer.png"
+  }
+ ],
+ "Blinker": [
+  {
+   "behavior": "Blinker",
+   "outcome": "caught",
+   "durationS": 9.985,
+   "actions": [
+    "invisible"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52,
+   "shot": "docs/qa/phase-1/qa-verhalten-Blinker.png"
+  }
+ ],
+ "Hitzkopf": [
+  {
+   "behavior": "Hitzkopf",
+   "outcome": "caught",
+   "durationS": 10.012,
+   "actions": [],
+   "telegraphs": 0,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.49
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "Taucher": [
+  {
+   "behavior": "Taucher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 7.449,
+   "actions": [
+    "dive",
+    "dive"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 1
+  },
+  {
+   "behavior": "Taucher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.384,
+   "actions": [
+    "dive"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 1
+  },
+  {
+   "behavior": "Taucher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
+   "actions": [
+    "dive"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 1
+  }
+ ],
+ "Springer": [
+  {
+   "behavior": "Springer",
+   "outcome": "escaped:jumpShake",
+   "durationS": 1.98,
+   "actions": [],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Springer",
+   "outcome": "escaped:jumpShake",
+   "durationS": 1.997,
+   "actions": [],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.53
+  },
+  {
+   "behavior": "Springer",
+   "outcome": "escaped:jumpShake",
+   "durationS": 1.982,
+   "actions": [],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.53
+  }
+ ],
+ "Trickser": [
+  {
+   "behavior": "Trickser",
+   "outcome": "escaped:lineBreak",
+   "durationS": 4.682,
+   "actions": [
+    "fake"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Trickser",
+   "outcome": "escaped:lineBreak",
+   "durationS": 5.531,
+   "actions": [
+    "fake"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Trickser",
+   "outcome": "escaped:lineBreak",
+   "durationS": 5.151,
+   "actions": [
+    "fake"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  }
+ ],
+ "Versteckspieler": [
+  {
+   "behavior": "Versteckspieler",
+   "outcome": "caught",
+   "durationS": 11.515,
+   "actions": [
+    "cover",
+    "cover"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 3,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Versteckspieler",
+   "outcome": "caught",
+   "durationS": 11.536,
+   "actions": [
+    "cover",
+    "cover"
+   ],
+   "telegraphs": 2,
+   "rodUps": 0,
+   "snagTaps": 3,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Versteckspieler",
+   "outcome": "caught",
+   "durationS": 11.435,
+   "actions": [
+    "cover"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 3,
+   "maxTension": 0.52
+  }
+ ],
+ "Aufblaeher": [
+  {
+   "behavior": "Aufblaeher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
+   "actions": [
+    "inflate"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Aufblaeher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.364,
+   "actions": [
+    "inflate"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  },
+  {
+   "behavior": "Aufblaeher",
+   "outcome": "escaped:lineBreak",
+   "durationS": 2.383,
+   "actions": [
+    "inflate"
+   ],
+   "telegraphs": 1,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.51
+  }
+ ]
+}

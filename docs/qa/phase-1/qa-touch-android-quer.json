@@ -1,0 +1,14 @@
+{
+ "Ruhig": [
+  {
+   "behavior": "Ruhig",
+   "outcome": "caught",
+   "durationS": 12.493,
+   "actions": [],
+   "telegraphs": 0,
+   "rodUps": 0,
+   "snagTaps": 0,
+   "maxTension": 0.52
+  }
+ ]
+}

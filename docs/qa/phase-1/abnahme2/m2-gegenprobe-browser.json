@@ -1,0 +1,781 @@
+{
+ "Zappler": {
+  "naiv": [
+   {
+    "outcome": "caught",
+    "s": 10.3,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.66
+   },
+   {
+    "outcome": "caught",
+    "s": 10.4,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.66
+   },
+   {
+    "outcome": "caught",
+    "s": 10.4,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.65
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10.2,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.65
+   },
+   {
+    "outcome": "caught",
+    "s": 10.2,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.65
+   },
+   {
+    "outcome": "caught",
+    "s": 10.1,
+    "actions": [
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 0.66
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 3.3,
+    "actions": [
+     "spike",
+     "spike",
+     "spike"
+    ],
+    "maxT": 1
+   }
+  ]
+ },
+ "Sprinter": {
+  "naiv": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.3,
+    "actions": [
+     "sprint"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "sprint"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.3,
+    "actions": [
+     "sprint"
+    ],
+    "maxT": 1
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 20.1,
+    "actions": [
+     "sprint",
+     "sprint",
+     "sprint"
+    ],
+    "maxT": 0.59
+   },
+   {
+    "outcome": "caught",
+    "s": 21,
+    "actions": [
+     "sprint",
+     "sprint",
+     "sprint"
+    ],
+    "maxT": 0.63
+   },
+   {
+    "outcome": "caught",
+    "s": 19.5,
+    "actions": [
+     "sprint",
+     "sprint"
+    ],
+    "maxT": 0.55
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Taucher": {
+  "naiv": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.3,
+    "actions": [
+     "dive"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "dive"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "dive"
+    ],
+    "maxT": 1
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 20.2,
+    "actions": [
+     "dive",
+     "dive"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 19.4,
+    "actions": [
+     "dive",
+     "dive"
+    ],
+    "maxT": 0.55
+   },
+   {
+    "outcome": "caught",
+    "s": 18.4,
+    "actions": [
+     "dive",
+     "dive"
+    ],
+    "maxT": 0.56
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Springer": {
+  "naiv": [
+   {
+    "outcome": "escaped:jumpShake",
+    "s": 2,
+    "actions": [],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "escaped:jumpShake",
+    "s": 2,
+    "actions": [],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "escaped:jumpShake",
+    "s": 2,
+    "actions": [],
+    "maxT": 0.51
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 13,
+    "actions": [
+     "jump",
+     "jump"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 12.9,
+    "actions": [
+     "jump",
+     "jump"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 13.1,
+    "actions": [
+     "jump",
+     "jump"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Zickzack": {
+  "naiv": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10.4,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.54
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.54
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag",
+     "zigzag"
+    ],
+    "maxT": 0.54
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [
+     "zigzag"
+    ],
+    "maxT": 1
+   }
+  ]
+ },
+ "Trickser": {
+  "naiv": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 5,
+    "actions": [
+     "fake"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 4.6,
+    "actions": [
+     "fake"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 5.2,
+    "actions": [
+     "fake"
+    ],
+    "maxT": 0.52
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 16.6,
+    "actions": [
+     "fake",
+     "flee"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 24.1,
+    "actions": [
+     "fake",
+     "flee",
+     "fake",
+     "flee"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 17.3,
+    "actions": [
+     "fake",
+     "flee"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Versteckspieler": {
+  "naiv": [
+   {
+    "outcome": "caught",
+    "s": 12,
+    "actions": [
+     "cover",
+     "cover"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 11.5,
+    "actions": [
+     "cover",
+     "cover"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 13.1,
+    "actions": [
+     "cover",
+     "cover"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "cover"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "cover"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "cover"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.2,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Aufblaeher": {
+  "naiv": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.3,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 12,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 12,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 12,
+    "actions": [
+     "inflate"
+    ],
+    "maxT": 0.52
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Stromer": {
+  "naiv": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "shock"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.5,
+    "actions": [
+     "shock"
+    ],
+    "maxT": 1
+   },
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 2.4,
+    "actions": [
+     "shock"
+    ],
+    "maxT": 1
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "shock"
+    ],
+    "maxT": 0.56
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "shock"
+    ],
+    "maxT": 0.56
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "shock",
+     "shock"
+    ],
+    "maxT": 0.56
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Blinker": {
+  "naiv": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "invisible"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10.4,
+    "actions": [
+     "invisible",
+     "invisible"
+    ],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 10.4,
+    "actions": [
+     "invisible",
+     "invisible"
+    ],
+    "maxT": 0.53
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "invisible"
+    ],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "invisible"
+    ],
+    "maxT": 0.55
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [
+     "invisible"
+    ],
+    "maxT": 0.52
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.2,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ },
+ "Hitzkopf": {
+  "naiv": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [],
+    "maxT": 0.53
+   },
+   {
+    "outcome": "caught",
+    "s": 10.2,
+    "actions": [],
+    "maxT": 0.52
+   },
+   {
+    "outcome": "caught",
+    "s": 10.2,
+    "actions": [],
+    "maxT": 0.53
+   }
+  ],
+  "gut": [
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [],
+    "maxT": 0.47
+   },
+   {
+    "outcome": "caught",
+    "s": 10.1,
+    "actions": [],
+    "maxT": 0.49
+   },
+   {
+    "outcome": "caught",
+    "s": 10,
+    "actions": [],
+    "maxT": 0.47
+   }
+  ],
+  "kurbeln": [
+   {
+    "outcome": "escaped:lineBreak",
+    "s": 1.1,
+    "actions": [],
+    "maxT": 1
+   }
+  ]
+ }
+}
