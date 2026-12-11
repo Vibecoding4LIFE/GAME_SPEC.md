@@ -109,7 +109,12 @@ Countdown → für jede Runde: Intro-Karte → Probe (10 s, abschaltbar) → Spi
 - Spieler-ID pro Gerät und Raum in localStorage → Wiedereinstieg mit Platz und Punkten.
 - Host-Wahl: Der Host ist der verbundene Spieler mit dem frühesten Beitritt. Geht er, übernimmt der nächste den zuletzt verteilten Raumzustand.
 - Läuft gerade ein Spiel, wenn der Host wechselt, wird die Runde abgebrochen und ohne Wertung neu gestartet.
-- Passwort (optional): Der Host lässt nur Spieler mit passendem Passwort-Hash zu.
+- Passwort (optional): Der Host lässt nur Spieler mit passendem Passwort-Hash zu. Der Hash geht privat (`ToPlayer {t:'pw'}`, nie im
+  Broadcast/RoomState) an jeden zugelassenen Spieler; ein neu gewählter Host setzt das Passwort damit weiter durch. Entfernte Spieler
+  stehen in `RoomState.kicked` und bleiben auch nach einem Host-Wechsel draußen.
+- Split-Brain: Hosten zwei Geräte denselben Raum, gibt das mit dem späteren `joinedAt` auf (wird Client, sendet `hello`); der früheste bleibt Host.
+- Start: Standard (`hostOnlyStart: false`) darf jeder Spieler starten, sobald alle bereit sind (`ToHost {t:'start'}`); Erzwingen bleibt Host-Sache.
+- Debug-Modus: `?debug=1` (bleibt in sessionStorage) zeigt dem Host einen 🐞-Knopf: Bots, alle Spiele einzeln starten, Ping simulieren, Phase überspringen.
 - Räume ohne Aktivität verfallen von selbst (Supabase-Kanäle existieren nur, solange jemand verbunden ist).
 
 ## Phasen

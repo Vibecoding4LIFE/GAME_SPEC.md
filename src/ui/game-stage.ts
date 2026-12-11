@@ -14,6 +14,7 @@ import { createGameCanvas, vibrate } from './device';
 import { createRng } from './rng-shim';
 import { gameInfo } from './catalog';
 import { mascot } from './mascot';
+import { sharedPlaces } from './titles';
 import type { Screen } from './router';
 
 export function createGameStage(session: Session): Screen {
@@ -35,8 +36,11 @@ export function createGameStage(session: Session): Screen {
   const ptsChip = h('div', { class: 'pts-chip' }, me ? avatar(me, 30) : null, pts, h('small', null, t('hud.points')));
   const hudText = h('div', { class: 'hud-text' });
   const rank = h('ol', { class: 'live-rank', 'aria-label': t('hud.ranking') });
-  const banner = practice ? h('div', { class: 'practice-banner' }, t('hud.practice')) : spectator ? h('div', { class: 'practice-banner spec' }, t('hud.spectating')) : null;
-  const hud = h('div', { class: 'hud' }, h('div', { class: 'hud-top' }, ptsChip, timePill, h('div', { class: 'hud-gap' })), banner, hudText, rank);
+  // Practice / spectator hint lives INSIDE the HUD strip (it replaces the points chip, which is meaningless
+  // there), so it never covers the game area below the strip.
+  const mode = practice ? h('div', { class: 'mode-pill', title: t('hud.practice'), 'aria-label': t('hud.practice') }, h('b', null, t('hud.practiceShort')), h('small', null, t('hud.practiceSub')))
+    : spectator ? h('div', { class: 'mode-pill spec', title: t('hud.spectating'), 'aria-label': t('hud.spectating') }, h('b', null, t('hud.specShort')), h('small', null, t('hud.specSub'))) : null;
+  const hud = h('div', { class: 'hud' }, h('div', { class: 'hud-top' }, mode ?? ptsChip, timePill, h('div', { class: 'hud-gap' })), hudText, rank);
   const el = h('div', { class: 'stage', style: `--bg:${meta.theme.bg};--ac:${meta.theme.accent}` }, gameEl, hud);
 
   // --- ClientCtx -----------------------------------------------------------------------
@@ -95,8 +99,9 @@ export function createGameStage(session: Session): Screen {
     const mine = order.findIndex((p) => p.id === session.me);
     const rows = top.map((p, i) => ({ p, i }));
     if (mine >= 5) rows.push({ p: order[mine], i: mine });
+    const places = sharedPlaces(order.map((p) => state.totals[p.id] ?? 0)); // ties share a place
     rank.replaceChildren(...rows.map(({ p, i }) => h('li', { class: p.id === session.me ? 'me' : '', style: `--c:${p.color}` },
-      h('span', { class: 'lr-pos' }, String(i + 1)), h('span', { class: 'lr-e' }, p.emoji), h('b', null, String(state.totals[p.id] ?? 0)))));
+      h('span', { class: 'lr-pos' }, String(places[i])), h('span', { class: 'lr-e' }, p.emoji), h('b', null, String(state.totals[p.id] ?? 0)))));
   }
   paintRank(); paintHud();
 

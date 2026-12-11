@@ -7,6 +7,24 @@ const FALLBACK: PlayerTitle[] = [
   { key: 'title.f4', emoji: '🌈' }, { key: 'title.f5', emoji: '🎈' }, { key: 'title.f6', emoji: '😎' },
 ];
 
+/**
+ * Competition ranking for a list of totals sorted high -> low: equal totals share the better place
+ * (30, 30, 17 -> 1, 1, 3). Same rule as core/scoring.ts `standings()`, but works on any sorted list.
+ */
+export function sharedPlaces(sortedTotals: number[]): number[] {
+  const out: number[] = [];
+  sortedTotals.forEach((v, i) => out.push(i > 0 && sortedTotals[i - 1] === v ? out[i - 1] : i + 1));
+  return out;
+}
+
+/** Everybody ranked by match points, with shared places for ties. */
+export function rankedStandings(s: RoomState): { id: PlayerId; place: number; points: number }[] {
+  const ids = standings(s);
+  const pts = ids.map((id) => s.totals[id] ?? 0);
+  const places = sharedPlaces(pts);
+  return ids.map((id, i) => ({ id, place: places[i], points: pts[i] }));
+}
+
 export function standings(s: RoomState): PlayerId[] {
   return [...s.players.filter((p) => !p.spectator || s.totals[p.id] != null)].sort((a, b) => (s.totals[b.id] ?? 0) - (s.totals[a.id] ?? 0)).map((p) => p.id);
 }

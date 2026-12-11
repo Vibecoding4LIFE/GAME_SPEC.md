@@ -112,3 +112,12 @@ describe('standings ties', () => {
     expect(standings({ a: 5, b: 9, c: 9, d: 0 }, players).map((x) => x.place)).toEqual([1, 1, 3, 4]);
   });
 });
+
+describe('ui shared places', () => {
+  it('sharedPlaces gives 30/30/17 -> 1,1,3', async () => {
+    const { sharedPlaces } = await import('../../src/ui/titles');
+    expect(sharedPlaces([30, 30, 17])).toEqual([1, 1, 3]);
+    expect(sharedPlaces([9, 7, 7, 7, 1])).toEqual([1, 2, 2, 2, 5]);
+    expect(sharedPlaces([])).toEqual([]);
+  });
+});

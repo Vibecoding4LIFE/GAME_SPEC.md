@@ -125,9 +125,10 @@ export function createLobbyScreen(session: Session, a: LobbyActions): Screen {
 
   // ---- bottom bar ---------------------------------------------------------------
   const readyBtn = btn('', { kind: 'mint', class: 'big', onClick: () => session.setReady(!session.meAsPlayer()?.ready) });
-  const startBtn = btn(t('lobby.start'), { kind: 'pink', class: 'big', onClick: () => session.host({ a: 'start' }) });
+  const startBtn = btn(t('lobby.start'), { kind: 'pink', class: 'big', onClick: () => session.requestStart() }); // host or (unless hostOnlyStart) any player
+  const startHint = h('p', { class: 'waiting', hidden: true }, t('lobby.waitHost'));
   const forceBtn = btn(t('lobby.force'), { kind: 'ghost', onClick: () => session.host({ a: 'start', force: true }) });
-  const bottom = h('footer', { class: 'lobby-bottom' }, createReactionBar(session), h('div', { class: 'lb-btns' }, readyBtn, startBtn, forceBtn));
+  const bottom = h('footer', { class: 'lobby-bottom' }, createReactionBar(session), h('div', { class: 'lb-btns' }, readyBtn, startBtn, forceBtn, startHint));
   const renderBottom = () => {
     const me = session.meAsPlayer();
     const host = session.isHost();
@@ -137,7 +138,10 @@ export function createLobbyScreen(session: Session, a: LobbyActions): Screen {
     readyBtn.hidden = host;
     readyBtn.classList.toggle('on', !!me?.ready);
     readyBtn.querySelector('.btn-label')!.textContent = me?.ready ? t('lobby.readyOn') : t('lobby.readyOff');
-    startBtn.hidden = !host; forceBtn.hidden = !host || allReady;
+    // hostOnlyStart=false (default): every player sees the start button once it is allowed; true: only the host.
+    const canStart = host || !state.settings.hostOnlyStart;
+    startBtn.hidden = !canStart; forceBtn.hidden = !host || allReady;
+    startHint.hidden = canStart;
     startBtn.disabled = !allReady;
     startBtn.querySelector('.btn-label')!.textContent = allReady ? t('lobby.start') : t('lobby.waitingFor', { n: waitingFor });
     waitTip.hidden = !host;

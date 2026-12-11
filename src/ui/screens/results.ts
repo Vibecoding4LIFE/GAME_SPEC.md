@@ -8,6 +8,7 @@ import { avatar, placeSymbol } from '../kit';
 import { createConfetti } from '../confetti';
 import { gameInfo } from '../catalog';
 import { vibrate } from '../device';
+import { sharedPlaces } from '../titles';
 import type { Screen } from '../router';
 
 const nameOf = (s: RoomState, id: string): Player | undefined => s.players.find((p) => p.id === id);
@@ -48,8 +49,13 @@ export function createResultsScreen(session: Session): Screen {
     const li = h('li', { class: p.id === session.me ? 'me' : '', style: `--c:${p.color}` }, pos, avatar(p, 34), h('span', { class: 'rn' }, p.name), mv, pts);
     rows.set(p.id, { li, pts, mv, pos }); list.appendChild(li);
   }
-  const renumber = () => [...list.children].forEach((li, i) => { const id = [...rows].find(([, r]) => r.li === li)?.[0]; if (id) rows.get(id)!.pos.textContent = String(i + 1); });
-  renumber();
+  // Rank numbers share places on equal totals (30/30/17 -> 1, 1, 3). `value` = the totals this list order is based on.
+  const renumber = (value: (id: string) => number) => {
+    const ids = [...list.children].map((li) => [...rows].find(([, r]) => r.li === li)?.[0] ?? '');
+    const places = sharedPlaces(ids.map(value));
+    ids.forEach((id, i) => { if (id) rows.get(id)!.pos.textContent = String(places[i]); });
+  };
+  renumber(prevTotal);
   const el = h('div', { class: 'results', style: `--ac:${g.theme.accent}` },
     h('header', { class: 'res-head' }, h('span', { class: 'res-e' }, g.emoji), h('h1', null, t('res.title', { name: g.name }))),
     h('div', { class: 'res-cols' },
@@ -63,7 +69,7 @@ export function createResultsScreen(session: Session): Screen {
     const first = new Map([...rows].map(([id, r]) => [id, r.li.getBoundingClientRect().top]));
     const oldIdx = new Map(before.map((p, i) => [p.id, i]));
     for (const p of final) list.appendChild(rows.get(p.id)!.li);
-    renumber();
+    renumber((id) => st.totals[id] ?? 0);
     final.forEach((p, i) => {
       const r = rows.get(p.id)!;
       const d = (oldIdx.get(p.id) ?? i) - i;

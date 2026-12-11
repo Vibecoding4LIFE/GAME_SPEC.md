@@ -217,8 +217,9 @@ export class HostEngine {
         this.onBye(p);
         break;
       case 'start':
-        // Any admitted player may start once everyone is ready; force start stays a host action.
-        if (this.s.phase === 'lobby' && !this.s.settings.hostOnlyStart) this.startMatch(false);
+        // Any admitted player may start once everyone is ready (startMatch checks that); with hostOnlyStart only the host.
+        // Force start stays a host action ('host' message).
+        if (this.s.phase === 'lobby' && (from === this.s.hostId || !this.s.settings.hostOnlyStart)) this.startMatch(false);
         break;
       case 'host':
         if (from === this.s.hostId) this.onAction(msg.action);

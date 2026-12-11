@@ -23,6 +23,7 @@ import { createTransitionScreen } from './screens/transition';
 import { openSettings } from './settings-modal';
 import { setBanner, toast } from './toast';
 import { inviteUrl } from './qr';
+import { isDebug } from './debug';
 
 const DENIED_KEYS = ['password', 'full', 'kicked', 'version', 'started'];
 
@@ -35,6 +36,9 @@ export class App {
   private prevIds = new Set<string>();
   private prevLeader = '';
   stageGameId: string | undefined;
+  /** Debug menu hook: called whenever the session or its state changes. */
+  onUpdate?: () => void;
+  get activeSession(): Session | null { return this.session; }
 
   constructor(private router: Router) {
     onSettings((s, changed) => { if (changed.includes('lang')) { setLang(s.lang); this.rerender?.(); if (this.session) { this.screenKey = ''; this.sync(this.session.state!); } } });
@@ -148,7 +152,7 @@ export class App {
   private attach(s: Session): void {
     this.endSession();
     this.session = s;
-    if (new URLSearchParams(location.search).has("debug")) (window as unknown as { __s?: Session }).__s = s; // test/debug hook
+    if (isDebug()) (window as unknown as { __s?: Session }).__s = s; // test/debug hook (?debug=1, remembered in sessionStorage)
     this.rerender = null;
     if (!isMock()) history.replaceState(null, '', inviteUrl(s.code));
     this.offs.push(
@@ -160,6 +164,7 @@ export class App {
     this.onStatus(s.status);
     this.prevIds = new Set(); this.prevLeader = ''; this.screenKey = '';
     if (s.state) this.sync(s.state);
+    this.onUpdate?.();
   }
 
   private onStatus(st: string): void {
@@ -174,6 +179,7 @@ export class App {
     if (s) void s.leave().catch(() => undefined);
     setBanner(null); this.screenKey = '';
     audio.setIntensity(0);
+    this.onUpdate?.();
   }
 
   async leave(): Promise<void> { this.goStart(); }
@@ -206,6 +212,7 @@ export class App {
 
   private sync(s: RoomState): void {
     if (!this.session) return;
+    this.onUpdate?.();
     const key = this.keyFor(s);
     this.commentate(s, key);
     if (key === this.screenKey) { this.router.current?.update?.(s); return; }
@@ -236,7 +243,10 @@ export class App {
       const lead = gap <= 3 && b ? t('mascot.close', { a: a.name, b: b.name }) : this.prevLeader && this.prevLeader !== a.id ? t('mascot.newLeader', { a: a.name }) : t('mascot.leads', { a: a.name });
       this.prevLeader = a.id;
       setTimeout(() => mascot.say(`${line ? line + ' ' : ''}${lead}`), 3200);
-    } else if (s.phase === 'final' && a) setTimeout(() => mascot.say(t('mascot.final', { name: a.name })), 2600);
+    } else if (s.phase === 'final' && a) {
+      const top = ranked.filter((p) => (s.totals[p.id] ?? 0) === (s.totals[a.id] ?? 0)).map((p) => p.name); // tie for 1st: name everybody
+      setTimeout(() => mascot.say(top.length > 1 ? t('mascot.finalTie', { names: top.slice(0, -1).join(', ') + t('final.and') + top[top.length - 1] }) : t('mascot.final', { name: a.name })), 2600);
+    }
     else if (s.phase === 'intro' && s.round === s.playlist.length - 1 && s.settings.finalDouble) mascot.say(t('mascot.double'));
     void getSettings;
   }

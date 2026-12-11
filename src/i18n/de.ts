@@ -79,6 +79,8 @@ export const de: Record<string, string> = {
   'ctl.title': 'Steuerung anpassen', 'ctl.game': 'Spiel', 'ctl.arrange': 'Anordnen', 'ctl.test': 'Testen', 'ctl.arrangeHint': 'Ziehe die Elemente an den Platz, der für deinen Daumen passt.',
   'ctl.testHint': 'Testfläche: Probiere die Steuerung aus.', 'ctl.size': 'Größe', 'ctl.opacity': 'Deckkraft', 'ctl.sens': 'Empfindlichkeit', 'ctl.left': 'Linkshänder', 'ctl.floating': 'Stick erscheint, wo ich tippe',
   'ctl.floatingHint': 'Aus: Der Stick bleibt fest an seinem Platz.', 'ctl.reset': 'Zurücksetzen', 'ctl.none': 'Dieses Spiel braucht keine Bildschirm-Tasten.', 'ctl.drag': 'ziehen', 'ctl.stick': 'Stick', 'ctl.buttons': 'Tasten',
+  'mascot.finalTie': 'Gleichstand an der Spitze: {names}! Applaus!',
+  'hud.practiceShort': 'Übung', 'hud.practiceSub': 'keine Punkte', 'hud.specShort': 'Zuschauer', 'hud.specSub': 'du schaust zu',
   'final.winners': '{names} gewinnen!', 'final.and': ' und ', 'lobby.startAny': 'Alle bereit: Starten', 'lobby.waitStart': 'Warte, bis jemand startet.',
   'dbg.title': 'Debug-Menü', 'dbg.open': 'Debug-Menü öffnen', 'dbg.bots': 'Bots', 'dbg.addBot': 'Bot hinzufügen', 'dbg.removeBot': 'Bot entfernen', 'dbg.botsHint': 'Bots lassen sich nur in der Lobby ändern.',
   'dbg.games': 'Spiele einzeln starten', 'dbg.start': 'Jetzt starten', 'dbg.hidden': 'versteckt', 'dbg.ping': 'Ping simulieren', 'dbg.pingVal': '{n} ms', 'dbg.players': 'Verbindung', 'dbg.skip': 'Phase überspringen',

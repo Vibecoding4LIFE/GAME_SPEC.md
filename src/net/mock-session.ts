@@ -46,7 +46,7 @@ class MockSession implements Session {
     if (!isHost) this.addFake(0, now);
     const target = Math.min(5, Math.max(3, Number(q.get('bots') ?? 3 + (code.charCodeAt(0) % 2))));
     const phase = q.get('phase') as Phase | null;
-    if (phase && phase !== 'lobby') { while (this.fakeN < 4) this.addFake(this.fakeN, now); this.fakeN = 4; this.jumpTo(phase); }
+    if (phase && phase !== 'lobby') { const n = Math.min(11, Math.max(1, Number(q.get('bots') ?? 4))); while (this.fakeN < n) this.addFake(this.fakeN, now); this.fakeN = n; this.jumpTo(phase); }
     else {
       for (let i = this.fakeN; i < target; i++) this.at(900 + (i - this.fakeN) * 1100, () => { this.addFake(i, Date.now()); this.emit(); });
       this.loopLobby();
@@ -60,7 +60,8 @@ class MockSession implements Session {
     return { ...p, id, joinedAt, connected: true, ready, isBot: false, muted: false, spectator: false, team: 0, pingMs: 20 + Math.round(Math.random() * 80), link: 'p2p' };
   }
   private addFake(i: number, now: number) {
-    const p = this.mkPlayer(`p${i}`, FAKES[i % FAKES.length], now - 1000 + i, false);
+    const base = FAKES[i % FAKES.length];
+    const p = this.mkPlayer(`p${i}`, i < FAKES.length ? base : { ...base, name: `${base.name} ${Math.floor(i / FAKES.length) + 1}` }, now - 1000 + i, false);
     if (i === 3) { p.link = 'relay'; p.pingMs = 210; }
     this.state.players.push(p); this.fakeN = Math.max(this.fakeN, i + 1);
   }
@@ -227,6 +228,10 @@ class MockSession implements Session {
     for (s.round = 0; s.round < doneBefore; s.round++) this.applyRanking(this.fakeRanking());
     s.round = phase === 'final' ? 4 : Math.min(doneBefore, 4) - (phase === 'results' || phase === 'transition' ? 1 : 0);
     const forced = q.get('game'); if (forced) s.playlist[s.round] = forced;
+    if (q.get('ties') === '1') { // &ties=1: the top two share 30 points, the third has 17 (30/30/17 -> places 1, 1, 3)
+      const ids = this.participants().map((x) => x.id);
+      ids.forEach((id, i) => (s.totals[id] = i < 2 ? 30 : i === 2 ? 17 : Math.max(0, 14 - i * 2)));
+    }
     s.seed = 4242; s.matchId = 'm-debug';
     this.me_ready();
     const meta = this.gameMeta();

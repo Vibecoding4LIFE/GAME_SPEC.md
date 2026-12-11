@@ -10,6 +10,7 @@ import { initReactionLayer } from './ui/reactions';
 import { Router } from './ui/router';
 import { openSettings } from './ui/settings-modal';
 import { initToasts } from './ui/toast';
+import { initDebugMenu } from './ui/debug';
 import { t } from './i18n';
 
 applyDocumentClasses();
@@ -29,6 +30,7 @@ mascot.init(overlay);
 const gear = h('button', { class: 'gear', type: 'button', 'aria-label': t('set.title'), title: t('set.title') }, svgIcon(ICONS.gear));
 gear.addEventListener('click', () => { audio.sfx('click'); openSettings({ gameId: app.stageGameId }); });
 overlay.appendChild(gear);
+initDebugMenu(overlay, app); // only with ?debug=1
 initWakeLock();
 window.addEventListener('contextmenu', (e) => { if ((e.target as HTMLElement).closest?.('.stage,.ctl-layer,.editor')) e.preventDefault(); });
 void app.boot();

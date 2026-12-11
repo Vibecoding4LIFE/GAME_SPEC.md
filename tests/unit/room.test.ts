@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addToTotals } from '../../src/core/scoring';
 import { JoinDeniedError } from '../../src/net/room';
-import { Lab, drive, phaseOf, run, useLabTimers } from './lab';
+import { Lab, drive, phaseOf, realTick, run, useLabTimers } from './lab';
 
 const FAST = { gameIds: ['debug-tap'], rounds: 2, skipIntros: true, practice: false };
 
@@ -379,8 +379,11 @@ describe('host migration keeps security state', () => {
     await run(10);
     await lab.join(host.code, 'p2', 'eins');
     await run(300);
+    const sentPw = () => lab.sent.filter((e) => e.m.t === 'pw').length;
+    const before = sentPw();
     host.updateSettings({ password: 'zwei' });
-    await drive(Promise.resolve(), 200);
+    for (let i = 0; i < 200 && sentPw() === before; i++) (await realTick(2), await run(20)); // async SHA-256, then re-send
+    expect(sentPw()).toBeGreaterThan(before);
     await run(300);
     lab.bus.drop(host.me);
     await run(3500);
@@ -388,8 +391,8 @@ describe('host migration keeps security state', () => {
     await expect(lab.join(p1.code, 'old', 'eins')).rejects.toMatchObject({ reason: 'password' });
     await lab.join(p1.code, 'new', 'zwei');
 
-    p1.updateSettings({ password: '' }); // the new host removes it again
-    await drive(Promise.resolve(), 200);
+    p1.updateSettings({ password: '' }); // the new host removes it again; '' needs no hashing but is still async
+    await realTick(5);
     await run(300);
     await lab.join(p1.code, 'free');
   });

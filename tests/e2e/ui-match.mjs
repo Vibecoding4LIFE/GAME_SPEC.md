@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const port = 5185, out = 'test-results';
 mkdirSync(out, { recursive: true });
-const vite = spawn('node_modules/.bin/vite', [ '--port', String(port), '--strictPort', '--bypass-lock'], { stdio: 'pipe' });
+const vite = spawn('node_modules/.bin/vite', ['--config', 'tests/e2e/vite.e2e.config.ts', '--port', String(port), '--strictPort', '--bypass-lock'], { stdio: 'pipe' });
 vite.stderr.on('data', (d) => process.stderr.write(d));
 for (let t = 0; t < 60; t++) { try { await fetch(`http://localhost:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
 const base = `http://localhost:${port}/`;
@@ -48,14 +48,18 @@ try {
   let lastPhase = '', i = 0;
   while (Date.now() < deadline) {
     const ph = await host.evaluate(() => window.__s.state.phase);
-    if (ph !== lastPhase) { console.log('phase', ph); lastPhase = ph; await shot(players[0], `e2e-${String(++i).padStart(2, '0')}-${ph}`); }
+    if (ph !== lastPhase) { console.log('phase', ph); lastPhase = ph; await sleep(700); /* let the screen wipe finish, else the shot shows its coloured bars */ await shot(players[0], `e2e-${String(++i).padStart(2, '0')}-${ph}`); }
     if (ph === 'playing') for (const p of players) await p.mouse.click(195, 500).catch(() => {});
     if (ph === 'final') break;
     await sleep(250);
   }
   await sleep(2500);
   await shot(players[0], 'e2e-final-anna');
-  for (const p of [host, ...players]) console.log(JSON.stringify(await p.evaluate(() => ({ me: window.__s.meAsPlayer()?.name, link: window.__s.link(), phase: window.__s.state.phase, totals: Object.values(window.__s.state.totals) }))));
+  const seen = [];
+for (const p of [host, ...players]) { const r = await p.evaluate(() => ({ me: window.__s.meAsPlayer()?.name, link: window.__s.link(), phase: window.__s.state.phase, totals: window.__s.state.totals })); seen.push(r); console.log(JSON.stringify({ ...r, totals: Object.values(r.totals) })); }
+const same = seen.every((r) => r.phase === 'final' && JSON.stringify(r.totals) === JSON.stringify(seen[0].totals));
+console.log(same ? 'final reached, totals identical on all 3 devices' : 'MISMATCH: not all devices in final with identical totals');
+if (!same) process.exitCode = 1;
 } finally {
   console.log('errors:', errors.length ? errors.join('\n') : 'none');
   await browser.close(); vite.kill();
