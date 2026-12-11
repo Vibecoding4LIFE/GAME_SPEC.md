@@ -11,7 +11,8 @@ export type ToHost =
   | { t: 'react'; emoji: string }                         // emoji / sticker reaction (rate-limited)
   | { t: 'in'; d: unknown; s: number }                    // game input / progress, s = seq
   | { t: 'skip' }                                         // "I know this game" on intro card
-  | { t: 'ping'; c: number }                              // clock sync, c = client send time
+  | { t: 'ping'; c: number; r?: number }                  // clock sync, c = client send time, r = last measured RTT
+  | { t: 'bye' }                                          // player leaves on purpose
   | { t: 'host'; action: HostAction };                    // only accepted from the host player itself
 
 export type HostAction =
@@ -36,9 +37,17 @@ export type ToPlayer =
   | { t: 'react'; from: PlayerId; emoji: string }
   | { t: 'pong'; c: number; h: number }                   // h = host clock at reply
   | { t: 'denied'; reason: 'password' | 'full' | 'kicked' | 'version' | 'started' }
+  | { t: 'rate'; inputHz: number }                        // host tells a relay peer its input budget
   | { t: 'kicked' };
 
-export type AnyMsg = ToHost | ToPlayer;
+/** WebRTC signalling, carried over the relay by net/hybrid.ts and never seen by room.ts. */
+export interface SigMsg {
+  t: 'sig';
+  k: 'offer' | 'answer' | 'ice';
+  d: unknown;          // RTCSessionDescriptionInit or RTCIceCandidateInit
+}
+
+export type AnyMsg = ToHost | ToPlayer | SigMsg;
 
 /** Envelope used on every transport. */
 export interface Envelope {

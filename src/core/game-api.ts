@@ -37,6 +37,8 @@ export interface GameMeta {
   controls: ControlLayout;
   theme: { bg: string; accent: string };   // per-game look
   music: { bpm: number; mood: 'hype' | 'tense' | 'chill' | 'funky' | 'epic' };
+  /** Test/debug games: never picked for normal playlists, only when named explicitly in settings.gameIds. */
+  hidden?: boolean;
 }
 
 /** Shared deterministic helpers handed to games. */

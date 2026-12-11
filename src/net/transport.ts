@@ -26,6 +26,17 @@ export interface Transport {
   /** Artificial latency for the debug menu. */
   setSimulatedLatency(ms: number): void;
   disconnect(): Promise<void>;
+  /** Optional: per-peer snapshot/input rates the link can afford. Absent = p2p rates. */
+  budgetFor?(peer: PlayerId): LinkBudget;
+  /** Optional: fires when the underlying connection drops (false) or comes back (true). */
+  onConnection?(cb: (up: boolean) => void): void;
+  /** Optional: fires when the link type of a peer changed (p2p opened/closed). */
+  onLinkChange?(cb: (peer: PlayerId) => void): void;
+}
+
+export interface LinkBudget {
+  snapshotHz: number;
+  inputHz: number;
 }
 
 /** Budget-friendly rates. Relay rates keep 12 players under Supabase Free's 100 events/s. */
