@@ -102,3 +102,13 @@ describe('computeTitles', () => {
     expect(Object.keys(titles)).toHaveLength(4);
   });
 });
+
+describe('standings ties', () => {
+  it('equal totals share a place (30/30/17 -> 1,1,3)', () => {
+    const mk = (id: string) => ({ id, name: id, emoji: '😎', color: '#fff', joinedAt: 0, connected: true, ready: true, isBot: false, muted: false, spectator: false });
+    const players = [mk('c'), mk('a'), mk('b'), mk('d')];
+    const s = standings({ a: 30, b: 30, c: 17, d: 17 }, players);
+    expect(s.map((x) => x.place)).toEqual([1, 1, 3, 3]);
+    expect(standings({ a: 5, b: 9, c: 9, d: 0 }, players).map((x) => x.place)).toEqual([1, 1, 3, 4]);
+  });
+});

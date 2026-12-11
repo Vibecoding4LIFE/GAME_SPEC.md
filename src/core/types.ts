@@ -104,4 +104,6 @@ export interface RoomState {
   history: RoundRecord[];
   seed: number;                 // seed for the current game
   matchId: string;
+  /** Players the host removed for good. Travels with the state so a new host after a host change still denies them. */
+  kicked: PlayerId[];
 }

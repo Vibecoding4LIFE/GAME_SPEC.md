@@ -7,7 +7,11 @@
 // Host election. The host is the connected, non-bot player with the earliest joinedAt. Everybody
 // watches presence; when the current host (state.hostId) has been gone for HOST_GRACE_MS, the
 // elected player builds a HostEngine from the last RoomState it received and takes over (bots move
-// with it, a running round is restarted without scoring, the password is lost - it never travelled).
+// with it, a running round is restarted without scoring). Security state survives the change: the kicked
+// list travels inside RoomState, and the password HASH reaches every admitted player privately
+// (ToPlayer 'pw', point-to-point, kept in memory as `pwKnown`) so the new host keeps enforcing it.
+// Split-brain. If two devices ever host the same room (e.g. a partition heals), the one with the later
+// joinedAt steps down as soon as it sees the other host's traffic and re-hellos as a client.
 // Reconnect. A device whose connection dropped stops acting as host, then sends `hello` again; the
 // same player id (kept in storage under `r:<CODE>:me`) gets its place and points back.
 
@@ -46,7 +50,7 @@ export class RoomNotFoundError extends Error {
   }
 }
 
-const TO_HOST_TYPES = new Set(['hello', 'ready', 'profile', 'react', 'in', 'skip', 'ping', 'bye', 'host']);
+const TO_HOST_TYPES = new Set(['hello', 'ready', 'profile', 'react', 'in', 'skip', 'ping', 'bye', 'start', 'host']);
 
 type Listeners = { [K in keyof SessionEvents]: Set<SessionEvents[K]> };
 
@@ -69,6 +73,8 @@ class RoomSession implements Session {
   private electTimer: ReturnType<typeof setTimeout> | null = null;
   private helloTimer: ReturnType<typeof setInterval> | null = null;
   private pwHash = '';
+  /** Latest password hash the host told us ('' = none), null = nothing heard yet. Used when WE become host. */
+  private pwKnown: string | null = null;
   private admitted = false;
   private joinWaiter: { ok: () => void; fail: (e: Error) => void } | null = null;
   // client input limiter
@@ -126,6 +132,10 @@ class RoomSession implements Session {
 
   skipIntro(): void {
     this.sendToHost({ t: 'skip' });
+  }
+
+  requestStart(): void {
+    this.sendToHost({ t: 'start' });
   }
 
   /** Rate limited (15/s on p2p, the host-assigned budget on relay); keeps the newest 8 pending inputs. */
@@ -225,6 +235,7 @@ class RoomSession implements Session {
       budgetFor: (peer) => this.transport.budgetFor?.(peer) ?? RATES.p2p,
       linkOf: (peer) => this.transport.linkOf(peer),
       setSimulatedLatency: (ms) => this.transport.setSimulatedLatency(ms),
+      onPasswordHash: (h) => (this.pwKnown = h),
     });
     this.transport.setHost(this.me);
     this.clock.stop();
@@ -237,7 +248,7 @@ class RoomSession implements Session {
     if (!last) return;
     const remaining = last.phaseEndsAt > 0 ? last.phaseEndsAt - this.clock.now() : 0;
     this.becomeEngine(last);
-    this.engine?.takeOver(remaining);
+    this.engine?.takeOver(remaining, this.pwKnown ?? this.pwHash);
     this.setStatus('connected');
   }
 
@@ -247,6 +258,7 @@ class RoomSession implements Session {
     if (m.t === 'sig') return;
     if (this.engine) {
       if (TO_HOST_TYPES.has(m.t) && env.from !== this.me) this.engine.handle(env.from, m as ToHost);
+      else if ((m.t === 'state' || m.t === 'snap') && env.from !== this.me) this.onRivalHost(env.from, m);
     } else if (!TO_HOST_TYPES.has(m.t) || m.t === 'react') {
       this.onToPlayer(env.from, m as ToPlayer);
     }
@@ -264,6 +276,9 @@ class RoomSession implements Session {
         this.joinWaiter?.fail(new JoinDeniedError(m.reason));
         this.emit('denied', m.reason);
         break;
+      case 'pw':
+        if (from === hostId) this.pwKnown = m.h;
+        break;
       case 'kicked':
         this.emit('denied', 'kicked');
         void this.leave();
@@ -276,6 +291,26 @@ class RoomSession implements Session {
         else if (m.t === 'pong') this.clock.onPong(m.c, m.h);
         else if (m.t === 'rate') this.relayInputHz = m.inputHz;
     }
+  }
+
+  /**
+   * We are host and somebody else sent host traffic (a RoomState of its own, or game snapshots): two hosts.
+   * The earliest joinedAt keeps hosting (ties: smaller id). The loser steps down and re-hellos; the winner
+   * re-publishes at once so the loser (and any player that follows it) learns who won.
+   */
+  private onRivalHost(from: PlayerId, m: Extract<ToPlayer, { t: 'state' | 'snap' }>): void {
+    if (m.t === 'state' && m.s.hostId !== from) return; // relayed state, not from a host
+    if (m.t === 'state' && m.s.code !== this.code) return;
+    const theirs = this.present.get(from) ?? (m.t === 'state' ? m.s.players.find((p) => p.id === from)?.joinedAt : undefined);
+    if (theirs === undefined) return;
+    const iWin = this.joinedAt < theirs || (this.joinedAt === theirs && this.me < from);
+    if (iWin) return void this.engine?.assertHost();
+    this.engine?.stop();
+    this.engine = null;
+    this.pwHash = this.pwKnown ?? this.pwHash; // our hello must carry the room's password hash
+    this.admitted = true;                       // we are in this room already; just ask the winner to keep our seat
+    if (m.t === 'state') this.acceptState(m.s);
+    this.startHello();
   }
 
   /** Newer version wins. A different host is accepted once (host change) if that host is present. */

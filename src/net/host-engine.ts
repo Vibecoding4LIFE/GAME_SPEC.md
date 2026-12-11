@@ -39,6 +39,8 @@ export interface EngineDeps {
   budgetFor(peer: PlayerId): LinkBudget;
   linkOf(peer: PlayerId): 'p2p' | 'relay' | 'none';
   setSimulatedLatency(ms: number): void;
+  /** The password hash changed (or was taken over): RoomSession keeps it in memory for a later host change. */
+  onPasswordHash?(hash: string): void;
   games?: readonly GameModule[];
 }
 
@@ -57,13 +59,13 @@ export function createInitialState(code: string, host: Player, settings: Partial
     history: [],
     seed: 0,
     matchId: '',
+    kicked: [],
   };
 }
 
 export class HostEngine {
   private s: RoomState;
   private readonly games: readonly GameModule[];
-  private readonly kicked = new Set<PlayerId>();
   private present = new Map<PlayerId, number>();
   private readonly goneSince = new Map<PlayerId, number>();
   private readonly lastReact = new Map<PlayerId, number>();
@@ -81,12 +83,15 @@ export class HostEngine {
   private lastPub = 0;
   private matchSeed = randomSeed();
   private pwHash: Promise<string> = Promise.resolve('');
+  private pwHashNow = '';                 // resolved value of pwHash ('' = no password)
+  private pwSeq = 0;                      // guards against out-of-order async hashing
   private skipPracticeOnce = false;
   private resumeRound = false;
   private readonly heard = new Map<PlayerId, number>();
 
   constructor(state: RoomState, private readonly d: EngineDeps) {
     this.s = structuredClone(state);
+    this.s.kicked ??= []; // states from older builds
     this.games = d.games ?? GAMES;
     this.setPassword(this.s.settings.password);
     this.sweepTimer = setInterval(() => this.sweep(), 5000);
@@ -96,11 +101,17 @@ export class HostEngine {
   // ------------------------------------------------------------ lifecycle
 
   /** Take over a room after the previous host vanished. `remainingMs` = time left in the current phase. */
-  takeOver(remainingMs: number): void {
+  takeOver(remainingMs: number, pwHash = ''): void {
     const s = this.s;
     s.hostId = this.d.me;
-    s.settings.password = ''; // the password never travelled, so it cannot survive a host change
-    this.setPassword('');
+    // The plain password never travels. The previous host sent us its HASH privately (ToPlayer 'pw'),
+    // so we keep enforcing it; the kicked list already came with the last RoomState.
+    s.settings.password = '';
+    this.pwSeq++;
+    this.pwHash = Promise.resolve(pwHash);
+    this.pwHashNow = pwHash;
+    this.d.onPasswordHash?.(pwHash);
+    this.sharePassword();
     const me = this.find(this.d.me);
     if (me) me.connected = true;
     if (s.phase === 'playing' || s.phase === 'practice') {
@@ -205,6 +216,10 @@ export class HostEngine {
       case 'bye':
         this.onBye(p);
         break;
+      case 'start':
+        // Any admitted player may start once everyone is ready; force start stays a host action.
+        if (this.s.phase === 'lobby' && !this.s.settings.hostOnlyStart) this.startMatch(false);
+        break;
       case 'host':
         if (from === this.s.hostId) this.onAction(msg.action);
         break;
@@ -214,7 +229,7 @@ export class HostEngine {
   private async onHello(from: PlayerId, msg: Extract<ToHost, { t: 'hello' }>): Promise<void> {
     const s = this.s;
     if (msg.clientVersion !== PROTOCOL_VERSION) return this.d.send(from, { t: 'denied', reason: 'version' });
-    if (this.kicked.has(from)) return this.d.send(from, { t: 'denied', reason: 'kicked' });
+    if (s.kicked.includes(from)) return this.d.send(from, { t: 'denied', reason: 'kicked' });
 
     const known = this.find(from);
     if (known) {
@@ -223,10 +238,12 @@ export class HostEngine {
       this.goneSince.delete(from);
       this.inSeq.delete(from);
       this.dirty();
-      return this.d.send(from, { t: 'state', s: this.publicState() });
+      this.d.send(from, { t: 'state', s: this.publicState() });
+      return this.sendPassword(from);
     }
 
-    if (s.settings.password && msg.pwHash !== (await this.pwHash)) return this.d.send(from, { t: 'denied', reason: 'password' });
+    const need = await this.pwHash;
+    if (need && msg.pwHash !== need) return this.d.send(from, { t: 'denied', reason: 'password' });
     if (this.find(from)) return; // joined meanwhile (duplicate hello)
     const started = s.phase !== 'lobby';
     if (started && !s.settings.allowSpectators) return this.d.send(from, { t: 'denied', reason: 'started' });
@@ -238,6 +255,7 @@ export class HostEngine {
     this.assignTeams();
     this.dirty();
     this.d.send(from, { t: 'state', s: this.publicState() });
+    this.sendPassword(from);
   }
 
   private onBye(p: Player): void {
@@ -289,7 +307,7 @@ export class HostEngine {
         break;
       case 'kick': {
         if (a.id === this.d.me || !this.find(a.id)) break;
-        this.kicked.add(a.id);
+        s.kicked.push(a.id);
         this.d.send(a.id, { t: 'kicked' });
         this.removePlayer(a.id);
         this.dirty();
@@ -318,6 +336,9 @@ export class HostEngine {
         break;
       case 'debugStartGame':
         this.debugStart(a.gameId);
+        break;
+      case 'debugSkipPhase':
+        this.skipPhase();
         break;
       case 'debugPing':
         this.d.setSimulatedLatency(Math.max(0, Math.min(2000, Number(a.ms) || 0)));
@@ -615,7 +636,38 @@ export class HostEngine {
   }
 
   private setPassword(pw: string): void {
-    this.pwHash = hashPassword(this.s.code, pw);
+    const seq = ++this.pwSeq;
+    const hashing = hashPassword(this.s.code, pw);
+    this.pwHash = hashing;
+    void hashing.then((h) => {
+      if (seq !== this.pwSeq) return; // a newer password (or a takeover) superseded this one
+      const changed = h !== this.pwHashNow;
+      this.pwHashNow = h;
+      this.d.onPasswordHash?.(h);
+      if (changed) this.sharePassword(); // password changed: every admitted player gets the new hash
+    });
+  }
+
+  /** Private, point-to-point: the hash never goes into RoomState or a broadcast. */
+  private sendPassword(to: PlayerId): void {
+    if (this.pwHashNow) this.d.send(to, { t: 'pw', h: this.pwHashNow });
+  }
+
+  private sharePassword(): void {
+    for (const p of this.humanPeers()) this.d.send(p.id, { t: 'pw', h: this.pwHashNow }); // '' too: tells clients the password is gone
+  }
+
+  /** Debug: end the current phase timer right now. */
+  private skipPhase(): void {
+    if (this.s.phase === 'lobby' || this.s.phase === 'final') return;
+    if (this.phaseTimer) clearTimeout(this.phaseTimer);
+    this.phaseTimer = null;
+    this.onPhaseEnd();
+  }
+
+  /** Split-brain: another host is publishing in our room. Re-publish right away so it sees us and the later joiner steps down. */
+  assertHost(): void {
+    this.dirty();
   }
 
   /** Lobby ghosts (disconnected for a while) disappear. */

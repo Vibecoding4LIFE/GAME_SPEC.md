@@ -13,6 +13,7 @@ export type ToHost =
   | { t: 'skip' }                                         // "I know this game" on intro card
   | { t: 'ping'; c: number; r?: number }                  // clock sync, c = client send time, r = last measured RTT
   | { t: 'bye' }                                          // player leaves on purpose
+  | { t: 'start' }                                        // any player may start once everyone is ready (unless settings.hostOnlyStart)
   | { t: 'host'; action: HostAction };                    // only accepted from the host player itself
 
 export type HostAction =
@@ -27,7 +28,8 @@ export type HostAction =
   | { a: 'toLobby' }
   | { a: 'again'; newSelection: boolean }
   | { a: 'debugStartGame'; gameId: string }
-  | { a: 'debugPing'; ms: number };
+  | { a: 'debugPing'; ms: number }
+  | { a: 'debugSkipPhase' };                              // end the current phase timer right now (debug menu)
 
 /** Host -> player(s) */
 export type ToPlayer =
@@ -38,7 +40,10 @@ export type ToPlayer =
   | { t: 'pong'; c: number; h: number }                   // h = host clock at reply
   | { t: 'denied'; reason: 'password' | 'full' | 'kicked' | 'version' | 'started' }
   | { t: 'rate'; inputHz: number }                        // host tells a relay peer its input budget
-  | { t: 'kicked' };
+  | { t: 'kicked' }
+  // Current password hash, sent point-to-point to every admitted player and NEVER inside RoomState or a broadcast.
+  // Players keep it in memory so a newly elected host can keep enforcing the password. '' = no password.
+  | { t: 'pw'; h: string };
 
 /** WebRTC signalling, carried over the relay by net/hybrid.ts and never seen by room.ts. */
 export interface SigMsg {

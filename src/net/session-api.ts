@@ -30,6 +30,8 @@ export interface Session {
   updateProfile(p: Profile): void;
   react(emoji: string): void;
   skipIntro(): void;
+  /** Ask the host to start the match. Allowed for every player unless settings.hostOnlyStart; the host checks that all are ready. */
+  requestStart(): void;
   sendGameInput(d: unknown): void;     // rate-limited inside
 
   /** Host only (ignored for others). */

@@ -327,3 +327,138 @@ describe('resilience', () => {
     expect(p1.state?.players.find((p) => p.id === p1.me)?.muted).toBe(true);
   });
 });
+
+describe('host migration keeps security state', () => {
+  it('a new host still denies kicked players', async () => {
+    const lab = new Lab();
+    const host = await lab.host('host');
+    await run(10);
+    const p1 = await lab.join(host.code, 'p1');
+    await run(10);
+    const p2 = await lab.join(host.code, 'p2');
+    await run(300);
+    host.host({ a: 'kick', id: p2.me });
+    await run(300);
+    expect(host.state?.kicked).toEqual([p2.me]);
+    expect(p1.state?.kicked).toEqual([p2.me]); // travels with the RoomState
+
+    lab.bus.drop(host.me);
+    await run(3500);
+    expect(p1.isHost()).toBe(true);
+    await expect(lab.join(host.code, 'p2')).rejects.toMatchObject({ reason: 'kicked' }); // same device storage = same id
+  });
+
+  it('a new host keeps enforcing the password; the hash is only ever sent point-to-point', async () => {
+    const lab = new Lab();
+    const host = await lab.host('host', { password: 'geheim' });
+    await run(10);
+    const p1 = await lab.join(host.code, 'p1', 'geheim');
+    await run(10);
+    await lab.join(host.code, 'p2', 'geheim');
+    await run(300);
+
+    const pws = lab.sent.filter((e) => e.m.t === 'pw');
+    expect(pws.length).toBeGreaterThanOrEqual(2);
+    expect(pws.every((e) => e.to !== '*' && e.from === host.me)).toBe(true);
+    expect(JSON.stringify(lab.sent.filter((e) => e.m.t === 'state'))).not.toContain('geheim');
+
+    lab.bus.drop(host.me);
+    await run(3500);
+    expect(p1.isHost()).toBe(true);
+    await expect(lab.join(p1.code, 'bad', 'falsch')).rejects.toMatchObject({ reason: 'password' });
+    await expect(lab.join(p1.code, 'none')).rejects.toMatchObject({ reason: 'password' });
+    const ok = await lab.join(p1.code, 'good', 'geheim');
+    expect(ok.state?.players.map((p) => p.name)).toContain('good');
+  });
+
+  it('re-sends the hash when the host changes the password, and a removed password stays removed', async () => {
+    const lab = new Lab();
+    const host = await lab.host('host', { password: 'eins' });
+    await run(10);
+    const p1 = await lab.join(host.code, 'p1', 'eins');
+    await run(10);
+    await lab.join(host.code, 'p2', 'eins');
+    await run(300);
+    host.updateSettings({ password: 'zwei' });
+    await drive(Promise.resolve(), 200);
+    await run(300);
+    lab.bus.drop(host.me);
+    await run(3500);
+    expect(p1.isHost()).toBe(true);
+    await expect(lab.join(p1.code, 'old', 'eins')).rejects.toMatchObject({ reason: 'password' });
+    await lab.join(p1.code, 'new', 'zwei');
+
+    p1.updateSettings({ password: '' }); // the new host removes it again
+    await drive(Promise.resolve(), 200);
+    await run(300);
+    await lab.join(p1.code, 'free');
+  });
+});
+
+describe('split-brain', () => {
+  it('two hosts in one room converge: the earliest joinedAt keeps hosting, everybody follows', async () => {
+    const lab = new Lab();
+    const host = await lab.host('host');
+    await run(10);
+    const p1 = await lab.join(host.code, 'p1');
+    await run(10);
+    const p2 = await lab.join(host.code, 'p2');
+    await run(300);
+    expect(p1.state?.hostId).toBe(host.me);
+
+    // Force a second host (what a healed network partition would leave behind).
+    (p1 as unknown as { takeOver(): void }).takeOver();
+    expect(host.isHost() && p1.isHost()).toBe(true);
+    await run(1500);
+
+    expect(host.isHost()).toBe(true);
+    expect(p1.isHost()).toBe(false); // later joinedAt stepped down
+    expect(p2.isHost()).toBe(false);
+    for (const s of [host, p1, p2]) expect(s.state?.hostId).toBe(host.me);
+    expect(host.state?.players.map((p) => p.name).sort()).toEqual(['host', 'p1', 'p2']);
+    expect(p1.state?.players.filter((p) => p.id === p1.me)).toHaveLength(1);
+
+    // The loser is a normal client again: its messages reach the one host.
+    p1.setReady(true);
+    await run(300);
+    expect(host.state?.players.find((p) => p.id === p1.me)?.ready).toBe(true);
+    expect(p2.state?.players.find((p) => p.id === p1.me)?.ready).toBe(true);
+  });
+});
+
+describe('hostOnlyStart', () => {
+  it('lets any player start once all are ready, unless hostOnlyStart; force stays host-only', async () => {
+    const lab = new Lab();
+    const host = await lab.host('host', { ...FAST });
+    const p1 = await lab.join(host.code, 'p1');
+    const p2 = await lab.join(host.code, 'p2');
+    await run(300);
+    expect(host.state?.settings.hostOnlyStart).toBe(false);
+
+    p1.requestStart(); // p2 is not ready yet
+    await run(300);
+    expect(phaseOf(host)).toBe('lobby');
+    p1.host({ a: 'start', force: true }); // not the host: ignored
+    await run(300);
+    expect(phaseOf(host)).toBe('lobby');
+
+    p1.setReady(true);
+    p2.setReady(true);
+    await run(300);
+    p1.requestStart();
+    await run(300);
+    expect(phaseOf(host)).toBe('countdown');
+
+    host.host({ a: 'toLobby' });
+    host.updateSettings({ hostOnlyStart: true });
+    p1.setReady(true);
+    p2.setReady(true);
+    await run(300);
+    p1.requestStart();
+    await run(300);
+    expect(phaseOf(host)).toBe('lobby');
+    host.requestStart(); // the host itself may
+    await run(300);
+    expect(phaseOf(p2)).toBe('countdown');
+  });
+});

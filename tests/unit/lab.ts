@@ -1,6 +1,7 @@
 // Test helpers: a "lab" of devices on one in-memory network, driven by fake timers.
 import { vi } from 'vitest';
 import type { Profile } from '../../src/core/types';
+import type { Envelope } from '../../src/net/protocol';
 import { MemoryBus } from '../../src/net/memory-transport';
 import { createSessionFactory } from '../../src/net/room';
 import type { Session } from '../../src/net/session-api';
@@ -46,11 +47,21 @@ export class Lab {
   readonly bus = new MemoryBus();
   /** One storage per device, like one browser each (keyed by device name). */
   readonly storages = new Map<string, Storage>();
+  /** Every envelope any device sends (for asserting what travels point-to-point vs. broadcast). */
+  readonly sent: Envelope[] = [];
 
   factory(device: string) {
     let storage = this.storages.get(device);
     if (!storage) this.storages.set(device, (storage = memStorage()));
-    return createSessionFactory({ transport: (me) => this.bus.transport(me), storage });
+    return createSessionFactory({
+      transport: (me) => {
+        const t = this.bus.transport(me);
+        const send = t.send.bind(t);
+        t.send = (env) => (this.sent.push(env), send(env));
+        return t;
+      },
+      storage,
+    });
   }
 
   async host(device = 'host', settings: Parameters<ReturnType<typeof createSessionFactory>['create']>[1] = {}): Promise<Session> {

@@ -29,6 +29,7 @@ class MockSession implements Session {
   private ls: Listeners = { state: new Set(), status: new Set(), react: new Set(), denied: new Set(), snapshot: new Set(), gameEvent: new Set() };
   private timers: number[] = [];
   private phaseTimer = 0;
+  private phaseNext: (() => void) | undefined;
   private hold = q.get('hold') === '1';
   private hostGame: HostGame | null = null;
   private hostLoop = 0;
@@ -40,7 +41,7 @@ class MockSession implements Session {
     meP.spectator = q.get('spectator') === '1';
     this.state = {
       code, version: 1, hostId: isHost ? 'me' : 'p0', players: [meP], settings: { ...DEFAULT_SETTINGS, ...settings }, phase: 'lobby', phaseEndsAt: 0,
-      playlist: [], round: 0, totals: {}, history: [], seed: 1, matchId: 'm0',
+      playlist: [], round: 0, totals: {}, history: [], seed: 1, matchId: 'm0', kicked: [],
     };
     if (!isHost) this.addFake(0, now);
     const target = Math.min(5, Math.max(3, Number(q.get('bots') ?? 3 + (code.charCodeAt(0) % 2))));
@@ -95,6 +96,7 @@ class MockSession implements Session {
   setReady(ready: boolean) { const p = this.meAsPlayer(); if (p) { p.ready = ready; this.emit(); } }
   updateProfile(p: Profile) { Object.assign(this.meAsPlayer() ?? {}, p); this.emit(); }
   react(emoji: string) { void emoji; }
+  requestStart() { if (!this.state.settings.hostOnlyStart || this.isHost()) this.startMatch(); }
   skipIntro() { if (this.state.phase === 'intro' && !this.hold) this.setPhase('intro', 800, () => this.afterIntro()); }
   sendGameInput(d: unknown) { try { this.hostGame?.input(this.me, d); } catch (e) { console.warn('[mock] host input', e); } }
   updateSettings(patch: Partial<RoomSettings>) { if (!this.isHost()) return; this.state.settings = { ...this.state.settings, ...patch }; this.emit(); }
@@ -117,6 +119,7 @@ class MockSession implements Session {
       case 'again': if (a.newSelection) this.toLobby(); else this.startMatch(); break;
       case 'debugStartGame': this.startMatch([a.gameId]); break;
       case 'debugPing': break;
+      case 'debugSkipPhase': if (this.state.phase !== 'lobby' && this.state.phase !== 'final') { const n = this.phaseNext; clearTimeout(this.phaseTimer); n?.(); } break;
     }
   }
 
@@ -127,6 +130,7 @@ class MockSession implements Session {
     this.state.phase = phase;
     this.state.phaseEndsAt = ms > 0 ? Date.now() + ms : 0;
     this.emit();
+    this.phaseNext = next;
     if (next && !this.hold) this.phaseTimer = window.setTimeout(next, ms);
   }
   private toLobby() { this.clearPhase(); const s = this.state; s.totals = {}; s.history = []; s.round = 0; s.players.forEach((p) => { if (!p.isBot) p.ready = false; p.spectator = false; }); this.setPhase('lobby', 0); }
