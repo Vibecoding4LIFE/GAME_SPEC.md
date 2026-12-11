@@ -4,7 +4,8 @@ import { COLORS, FREEZE_MS, MIN_ANSWER_MS, correctChoice, scoreAnswer, type Item
 
 const CSS = `
 .fc-root{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:10px 12px 40px;box-sizing:border-box;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.fc-root.fc-narrow{padding-right:92px}
+.fc-root{padding-right:96px}
+.fc-main{max-width:1000px;width:100%;margin:0 auto}
 .fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:17px;min-height:28px}
 .fc-top span{background:rgba(255,255,255,.1);padding:3px 10px;border-radius:99px;white-space:nowrap}
 .fc-main{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -14,7 +15,7 @@ const CSS = `
 @keyframes fcshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .fc-cue{font-weight:900;font-size:16px;letter-spacing:.04em;padding:4px 14px;border-radius:99px;background:#4b3a86;color:#fff}
 .fc-cue.word{background:#fff;color:#1c1038}
-.fc-word{font-weight:900;font-size:min(22vw,22vh,120px);line-height:1;letter-spacing:.02em;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+.fc-word{font-weight:900;font-size:min(22vw,22vh,120px);line-height:1.2;letter-spacing:.02em;text-shadow:0 4px 0 rgba(0,0,0,.45)}
 .fc-mark{font-size:34px;line-height:1;height:34px;color:#fff;opacity:.95}
 .fc-pop{position:absolute;right:16px;top:10px;font-weight:900;font-size:22px;animation:fcpop .6s forwards;pointer-events:none}
 @keyframes fcpop{to{transform:translateY(-22px);opacity:0}}
@@ -22,7 +23,7 @@ const CSS = `
 .fc-btn{border:4px solid rgba(0,0,0,.35);border-radius:22px;color:#14102a;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.4);touch-action:manipulation;padding:4px}
 .fc-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
 .fc-btn b{font-size:min(11vw,9vh,56px);line-height:1}
-.fc-btn small{font-size:16px;font-weight:900;letter-spacing:.05em}
+.fc-btn small{font-size:16px;font-weight:900;letter-spacing:.05em;color:#14102a;opacity:1}
 .fc-btn i{position:absolute;left:8px;top:6px;font-size:16px;font-style:normal;opacity:.7}
 .fc-btn{position:relative}
 .fc-root.fc-frozen .fc-btn{opacity:.45}
@@ -76,7 +77,7 @@ export class ChaosView {
 
   private layout(): void {
     const w = this.el.clientWidth, h = this.el.clientHeight;
-    this.root.classList.toggle('fc-narrow', w < 700);
+    this.root.classList.toggle('fc-narrow', w < 700 || h < 420);
     this.root.classList.toggle('fc-wide', w > h * 1.2);
   }
 

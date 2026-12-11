@@ -19,6 +19,8 @@ export const MIN_ANSWER_MS = 150;
 /** After a wrong answer the client freezes input for this long (ms). */
 export const FREEZE_MS = 350;
 export const FUTURE_TOLERANCE_MS = 250;
+/** The input queue may drop old messages: the host bridges at most this many missing items. */
+export const MAX_SKIP = 7;
 
 /** Chance of a "pick the WORD" task: only on hard. */
 export const WORD_MODE_P: Record<1 | 2 | 3, number> = { 1: 0, 2: 0, 3: 0.25 };

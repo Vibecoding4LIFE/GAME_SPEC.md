@@ -35,6 +35,8 @@ export class BalloonClient implements ClientGame {
   private bankBtn!: HTMLButtonElement;
   private offs: (() => void)[] = [];
   private alive = true;
+  private resizeCanvas: () => void = () => {};
+  private resizeTimers: number[] = [];
 
   private pl: Pl[] = [];
   private vis: Vis[] = [];
@@ -67,7 +69,7 @@ export class BalloonClient implements ClientGame {
     this.root.style.cssText = 'position:absolute;inset:0;touch-action:none;';
     el.appendChild(this.root);
     const cv = ctx.createCanvas(this.root);
-    this.g = cv.ctx; this.cw = cv.width; this.ch = cv.height;
+    this.g = cv.ctx; this.cw = cv.width; this.ch = cv.height; this.resizeCanvas = cv.resize;
     ctx.players.forEach((p, i) => { this.idx.set(p.id, i); this.pl.push({ banked: 0, n: 0, bid: 1, strain: 0, bursts: 0 }); this.vis.push({ disp: 0, kick: 0, pop: 0, wob: i * 1.7, bankFlash: 0 }); });
     this.myIdx = this.idx.get(ctx.me) ?? -1;
     ctx.onEvent = (e) => this.onEvent(e);
@@ -98,7 +100,10 @@ export class BalloonClient implements ClientGame {
     }
   }
 
-  start(): void {}
+  start(): void {
+    // The stage animates in with a CSS transform and createCanvas measures getBoundingClientRect(): re-measure once it settled.
+    for (const ms of [0, 250, 600, 1200]) this.resizeTimers.push(window.setTimeout(() => this.alive && this.resizeCanvas(), ms));
+  }
 
   hud(): string { return ''; }
 
@@ -263,6 +268,7 @@ export class BalloonClient implements ClientGame {
     this.time += dt;
     this.lockT = Math.max(0, this.lockT - dt);
     const g = this.g, W = this.cw(), H = this.ch();
+    g.lineJoin = 'round';
     const lay = this.layout();
     const acc = this.ctx.players[lay.focus]?.color ?? '#ff4f8b';
 
@@ -342,7 +348,7 @@ export class BalloonClient implements ClientGame {
     g.strokeText(label, lay.cx, lay.btnTop - 4); g.fillText(label, lay.cx, lay.btnTop - 4);
     if (this.left > 0 && this.left <= 6 && this.shownN() > 0 && !this.ctx.isSpectator) {
       g.fillStyle = '#ff5d5d'; const t = 'Gleich vorbei – sichern!';
-      g.strokeText(t, lay.cx, lay.minisBottom + 20); g.fillText(t, lay.cx, lay.minisBottom + 20);
+      g.strokeText(t, lay.cx, lay.btnTop - 30); g.fillText(t, lay.cx, lay.btnTop - 30);
     }
     this.pumpBtn.style.opacity = this.lockT > 0 ? '0.55' : '1';
     this.bankBtn.style.opacity = this.shownN() < 1 || this.lockT > 0 ? '0.55' : '1';
@@ -413,6 +419,7 @@ export class BalloonClient implements ClientGame {
 
   end(): void {
     this.alive = false;
+    this.resizeTimers.forEach(clearTimeout);
     this.pumpUp();
     clearTimeout(this.flushTimer);
     this.controls?.destroy();

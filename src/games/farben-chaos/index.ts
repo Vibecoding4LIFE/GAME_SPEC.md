@@ -4,7 +4,7 @@
 import type { ClientCtx, ClientGame, GameModule, HostCtx, HostGame } from '../../core/game-api';
 import type { Highlight, PlayerId, Ranking } from '../../core/types';
 import {
-  FREEZE_MS, FUTURE_TOLERANCE_MS, MIN_ANSWER_MS, SEQUENCE_LENGTH, botAnswer, correctChoice, generateSequence,
+  FREEZE_MS, FUTURE_TOLERANCE_MS, MAX_SKIP, MIN_ANSWER_MS, SEQUENCE_LENGTH, botAnswer, correctChoice, generateSequence,
   parseAnswer, rankByScore, scoreAnswer, type Item,
 } from './logic';
 import { ChaosView } from './render';
@@ -37,9 +37,10 @@ class ChaosHost implements HostGame {
     const s = this.st[playerId];
     if (!s || !this.started || this.over()) return;
     const a = parseAnswer(input);
-    if (!a || a.i !== s.next) return;                                // must be exactly the next item, in order
+    if (!a || a.i < s.next || a.i - s.next > MAX_SKIP) return;       // in order; only a few lost messages may be bridged
     if (a.t > this.ctx.now() + FUTURE_TOLERANCE_MS) return;          // stamped in the future
     if (a.t < s.availAt) return;                                     // stamped before the item was available
+    if (a.i > s.next) { s.streak = 0; s.next = a.i; }                // dropped messages: skipped items score nothing
     const rt = a.t - s.availAt;
     const right = rt >= MIN_ANSWER_MS && a.choice === correctChoice(this.seq[a.i]);
     // too fast an answer is treated as wrong (it still advances the index so honest clients stay in sync)

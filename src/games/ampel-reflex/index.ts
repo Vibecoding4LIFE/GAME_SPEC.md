@@ -112,8 +112,7 @@ class AmpelHost implements HostGame {
 
   botInput(playerId: PlayerId): unknown | null {
     if (this.ph !== 0 || playerId in this.res) return null;
-    const bot = this.ctx.players.find((p) => p.id === playerId);
-    if (!bot?.isBot) return null;
+    if (!(playerId in this.sums)) return null;
     if (!(playerId in this.plans)) this.plans[playerId] = botPlan(this.ctx.rng, this.ctx.difficulty);
     const off = this.plans[playerId];
     if (off === null) return null;

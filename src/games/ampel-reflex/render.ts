@@ -87,6 +87,7 @@ export class AmpelView {
   render(dt: number): void {
     const { g } = this;
     const w = this.cv.width(), h = this.cv.height();
+    if (w < 80 || h < 80) return;
     const now = this.ctx.now();
     this.flash = Math.max(0, this.flash - dt); this.shake = Math.max(0, this.shake - dt);
     const done = this.snap?.ph === 3 && this.snap.r === this.r;
@@ -114,11 +115,11 @@ export class AmpelView {
     if (revealing && !live) { red = COL.off; green = this.mine && !this.mine.fs ? COL.green : COL.off; if (this.mine?.fs) red = COL.red; }
 
     const wide = w > h * 1.15;
-    const padR = w < 700 ? 84 : 0;
+    const padR = w < 700 || h < 420 ? 84 : 0;
     const shakeX = this.shake > 0 ? Math.sin(this.shake * 90) * 8 : 0;
     g.save(); g.translate(shakeX, 0);
     let d: number, hx: number, hy: number, hw: number, hh: number;
-    if (wide) { d = Math.min(h * 0.4, (w - 80) / 4.2, 150); hw = d * 3.7; hh = d * 1.3; hx = (w - hw) / 2 - (w < 700 ? 0 : 0); hy = 10; }
+    if (wide) { d = Math.min(h * 0.36, (w - padR - 40) / 3.9, 150); hw = d * 3.7; hh = d * 1.3; hx = (w - padR - hw) / 2; hy = 10; }
     else { d = Math.min((w - padR) * 0.42, h * 0.16); hw = d * 1.3; hh = d * 3.6; hx = (w - padR - hw) / 2; hy = 10; }
     // housing
     g.fillStyle = '#05080c'; g.strokeStyle = '#3d4b58'; g.lineWidth = 5;
@@ -154,7 +155,6 @@ export class AmpelView {
 
     // round results of everybody (reveal) or my own history
     if (revealing && this.snap) this.drawReveal(g, w - padR, h, ty + fs * 0.75 + 28, wide);
-    else this.drawDots(g, w, h);
   }
 
   private symbol(g: CanvasRenderingContext2D, i: number, c: string, cx: number, cy: number, rad: number, redSym: boolean): void {
@@ -167,18 +167,6 @@ export class AmpelView {
     else if (i === 0) { g.moveTo(cx - k, cy - k); g.lineTo(cx + k, cy + k); g.moveTo(cx + k, cy - k); g.lineTo(cx - k, cy + k); g.stroke(); }
     void redSym;
     g.restore();
-  }
-
-  private drawDots(g: CanvasRenderingContext2D, w: number, h: number): void {
-    const n = this.n, sz = 16, gap = 10;
-    const total = n * sz + (n - 1) * gap;
-    let x = (w - (w < 700 ? 84 : 0) - total) / 2 + sz / 2;
-    const y = h - 56;
-    for (let i = 0; i < n; i++) {
-      g.beginPath(); g.arc(x, y, sz / 2, 0, 7);
-      g.fillStyle = i < this.r || (i === this.r && !!this.mine) ? '#33e06a' : i === this.r ? '#ffd23a' : '#34404c'; g.fill();
-      x += sz + gap;
-    }
   }
 
   private drawReveal(g: CanvasRenderingContext2D, w: number, h: number, top: number, wide: boolean): void {
