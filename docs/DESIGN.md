@@ -121,6 +121,13 @@ Countdown → für jede Runde: Intro-Karte → Probe (10 s, abschaltbar) → Spi
 4. **Bestenlisten, Statistiken, Erfolge, PWA, Feinschliff**. Bestenlisten in Supabase-Datenbank, Plausibilitätsprüfung serverseitig.
 5. **Abgabe**: privater PlayDrop-Link, Anleitung, Spiele-Status, bekannte Fehler, Annahmen.
 
+## Offene Punkte
+
+- **Einladungslink auf PlayDrop:** PlayDrop teilt immer nur die Spielseite, keine eigene URL. Ein Raumcode kann nur als
+  „Launch-Payload“ mitreisen (`sdk.host.share({ payload })`, max. 256 Zeichen), und das braucht den Paket-Weg mit SDK
+  statt der einfachen HTML-Datei. Plan: In Phase 5 als Paket hochladen, Teilen-Button nutzt das SDK, wenn es da ist,
+  sonst `?r=CODE`. Raumcode eintippen funktioniert immer.
+
 ## Eigene Annahmen (vom Nutzer korrigierbar)
 
 - Bestenlisten zählen nur in normalen Partien (nicht im Debug-Modus, nicht mit Bots).
