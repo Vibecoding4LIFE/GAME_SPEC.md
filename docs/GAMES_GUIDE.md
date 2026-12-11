@@ -20,29 +20,37 @@ audio). If you need something shared, write it inside your game folder and menti
 1. **Host is the referee.** `HostGame` decides scores and ends the game. Never trust a client's claimed score
    blindly: for `parallel` games, clients send progress events and the host recomputes/validates (e.g. a
    client may only claim "found number 7" if 7 is the next number; reaction times < 100 ms count as false start).
-2. **Network budget.** Snapshots must be small (aim < 1 KB; round numbers, short keys, arrays not objects).
+2. **Inputs are reliable and batched** (never lost, but may arrive bundled, 1–15 times per second). Prefer
+   idempotent/cumulative messages ("I have found 7 numbers", "balloon 4: pump 3 then bank") over raw events.
+   Snapshots are unreliable (a newer one replaces a lost one): for 'shared' games with deltas add redundancy and
+   periodic keyframes (see schleimspur).
+3. **Network budget.** Snapshots must be small (aim < 1 KB; round numbers, short keys, arrays not objects).
    Clients send input only when it changes; the framework caps the rate. `ctx.snapshotHz` may be as low as 1–5 Hz
    on relay links – the client must interpolate/extrapolate between snapshots for anything that moves.
-3. **Same randomness for all.** Use `ctx.rng` (seeded, identical on every device) for anything all players must
-   share (levels, number positions, question order). Use `Math.random` only for cosmetic effects.
-4. **Ties share a place** (`place` equal), next place skips (1, 1, 3). Use `rankByScore()` below.
-5. **Time.** The game lasts `ctx.durationSec` (already scaled by the host's duration setting). Use
+4. **Same randomness for all.** Use `ctx.rng` (seeded, identical on every device) for anything all players must
+   share (levels, number positions, question order) and generate shared data first, in `init`. Host-only
+   randomness (bots, hidden values) comes from `forkRng(ctx.seed, 'bots')` (`src/core/rng.ts`); real secrets
+   that clients must not predict (e.g. balloon burst limits) need a seed from `crypto.getRandomValues`. Use
+   `Math.random` only for cosmetic effects.
+5. **Ties share a place** (`place` equal), next place skips (1, 1, 3). Use `rankByScore()` from `src/core/ranking.ts`.
+6. **Time.** The game lasts `ctx.durationSec` (already scaled by the host's duration setting). Use
    `ctx.speed` (1–3) and `ctx.difficulty` (1–3) to scale tempo and bot skill. `isOver()` may end early
    (e.g. everyone finished or one survivor left).
-6. **Bots.** `botInput(playerId, difficulty)` is called every host tick (30 Hz) for each bot. Return an input
+7. **Bots.** `botInput(playerId, difficulty)` is called every host tick (30 Hz) for each bot. Return an input
    in the same format as a real client, or `null`. Bots must be beatable on 1, competitive on 2, strong on 3,
    and should look human (reaction delays, occasional mistakes).
-7. **Beginners have a chance.** Add catch-up or luck elements where it fits, keep rules explainable in 2 sentences.
-8. **Highlights.** `result()` returns 1–3 fun highlights (`{ title, playerId, detail }`, German), e.g.
+8. **Beginners have a chance.** Add catch-up or luck elements where it fits, keep rules explainable in 2 sentences.
+9. **Highlights.** `result()` returns 1–3 fun highlights (`{ title, playerId, detail }`, German), e.g.
    "Schnellster Finger – 212 ms", "Knappster Sieg".
-9. **Spectators** (`ctx.isSpectator`) see the game but cannot send input.
-10. **Practice.** The same game is created for the 10 s practice round and again for the real round; nothing
+10. **Spectators** (`ctx.isSpectator`) see the game but cannot send input.
+11. **Practice.** The same game is created for the 10 s practice round and again for the real round; nothing
     may leak between instances. `end()` removes every listener, timer and DOM node.
-11. **Accessibility.** Never rely on colour alone (add symbols/shapes, honour `document.documentElement.dataset`
-    flags if present: `data-colorblind`, `data-reduced-motion`). Touch targets ≥ 44 px. Text ≥ 16 px.
-12. **Performance.** Canvas 2D, one rAF loop (the framework calls `render(dt)`), no per-frame allocations in hot
+12. **Accessibility.** Never rely on colour alone (add symbols/shapes/patterns). Read the player's settings from
+    classes on `<html>`: `cb` colour-blind, `rm` reduced motion (no shake/flash), `big` big text, `hc` high
+    contrast, `q-low` low graphics quality. Touch targets ≥ 44 px. Text ≥ 16 px.
+13. **Performance.** Canvas 2D, one rAF loop (the framework calls `render(dt)`), no per-frame allocations in hot
     paths, no external assets (draw shapes/emoji, generate sounds via `ctx.audio`). Target 60 FPS on old phones.
-13. **Language.** All player-facing text German, short, friendly. Code and comments English.
+14. **Language.** All player-facing text German, short, friendly. Code and comments English.
 
 ## Layout
 
@@ -74,18 +82,15 @@ ctx.haptics([20, 30, 20]);
 import { getSafeInsets } from '../../ui/device';
 ```
 
-### Ranking helper (copy into logic.ts until a shared one exists)
+### Ranking and overlay
 
 ```ts
-export function rankByScore(scores: Record<string, number>, higherIsBetter = true) {
-  const ids = Object.keys(scores).sort((a, b) => (higherIsBetter ? scores[b] - scores[a] : scores[a] - scores[b]));
-  return ids.map((playerId, i) => {
-    let place = i + 1;
-    for (let j = i - 1; j >= 0 && scores[ids[j]] === scores[playerId]; j--) place = j + 1;
-    return { playerId, place, score: scores[playerId] };
-  });
-}
+import { rankByScore, OVERLAY } from '../../core/ranking';
+const placements = rankByScore(scores);           // ties share a place: 1, 1, 3
+// keep important things OVERLAY.right px away from the right edge (live ranking overlay)
 ```
+
+Practice rounds last 10 s (`ctx.durationSec` is 10): scale sub-rounds down so practice still shows the idea.
 
 ## Testing your game
 

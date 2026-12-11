@@ -9,7 +9,8 @@ export type ToHost =
   | { t: 'ready'; ready: boolean }
   | { t: 'profile'; profile: Profile }
   | { t: 'react'; emoji: string }                         // emoji / sticker reaction (rate-limited)
-  | { t: 'in'; d: unknown; s: number }                    // game input / progress, s = seq
+  | { t: 'in'; d: unknown; s: number }                    // single game input (host-local path), s = seq
+  | { t: 'inb'; ds: unknown[]; s: number }                // batch of game inputs, sent reliably, s = seq of the batch
   | { t: 'skip' }                                         // "I know this game" on intro card
   | { t: 'ping'; c: number; r?: number }                  // clock sync, c = client send time, r = last measured RTT
   | { t: 'bye' }                                          // player leaves on purpose

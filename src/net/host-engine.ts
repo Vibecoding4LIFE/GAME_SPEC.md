@@ -198,7 +198,10 @@ export class HostEngine {
         this.onReact(p, msg.emoji);
         break;
       case 'in':
-        this.onInput(p, msg);
+        this.onInput(p, msg.s, [msg.d]);
+        break;
+      case 'inb':
+        if (Array.isArray(msg.ds)) this.onInput(p, msg.s, msg.ds.slice(0, 64));
         break;
       case 'skip':
         if (this.s.phase === 'intro') {
@@ -277,22 +280,23 @@ export class HostEngine {
     this.broadcast({ t: 'react', from: p.id, emoji });
   }
 
-  private onInput(p: Player, msg: Extract<ToHost, { t: 'in' }>): void {
+  private onInput(p: Player, seq: number, inputs: unknown[]): void {
     const phase = this.s.phase;
     if ((phase !== 'playing' && phase !== 'practice') || !this.runner || !this.participants.has(p.id) || p.isBot) return;
     const last = this.inSeq.get(p.id);
-    if (typeof msg.s === 'number') {
-      if (last !== undefined && msg.s <= last) return; // duplicate or reordered
-      this.inSeq.set(p.id, msg.s);
+    if (typeof seq === 'number') {
+      if (last !== undefined && seq <= last) return; // duplicate or reordered
+      this.inSeq.set(p.id, seq);
     }
     const t = this.d.now();
     const b = this.inBucket.get(p.id) ?? { tokens: INPUT_BURST, at: t };
     b.tokens = Math.min(INPUT_BURST, b.tokens + ((t - b.at) / 1000) * INPUT_PER_SEC);
     b.at = t;
     this.inBucket.set(p.id, b);
+    // One token per message (not per batched input): batching exists so slow links lose nothing.
     if (b.tokens < 1) return;
     b.tokens -= 1;
-    this.runner.input(p.id, msg.d);
+    for (const d of inputs) this.runner.input(p.id, d);
   }
 
   // ------------------------------------------------------------ host actions

@@ -83,11 +83,5 @@ export function botStepMs(rng: Rng, difficulty: 1 | 2 | 3): { ms: number; slip: 
   return { ms: Math.max(MIN_STEP_MS + 80, Math.round(m.mean + gauss * m.sd)) + (slip ? PENALTY_MS : 0), slip };
 }
 
-export function rankByScore(scores: Record<string, number>, higherIsBetter = true) {
-  const ids = Object.keys(scores).sort((a, b) => (higherIsBetter ? scores[b] - scores[a] : scores[a] - scores[b]));
-  return ids.map((playerId, i) => {
-    let place = i + 1;
-    for (let j = i - 1; j >= 0 && scores[ids[j]] === scores[playerId]; j--) place = j + 1;
-    return { playerId, place, score: scores[playerId] };
-  });
-}
+import { rankByScore } from '../../core/ranking';
+export { rankByScore }; // shared helper (ties share a place)

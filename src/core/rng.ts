@@ -31,3 +31,11 @@ export function createRng(seed: number): Rng {
 export function randomSeed(): number {
   return Math.floor(Math.random() * 4294967296) >>> 0;
 }
+
+/** Independent stream derived from a seed and a label, e.g. forkRng(ctx.seed, 'bots') on the host,
+ *  so bot dice rolls never shift the shared sequence that every device generates from ctx.seed. */
+export function forkRng(seed: number, label: string): Rng {
+  let h = seed >>> 0;
+  for (let i = 0; i < label.length; i++) h = Math.imul(h ^ label.charCodeAt(i), 0x9e3779b1) >>> 0;
+  return createRng(h);
+}

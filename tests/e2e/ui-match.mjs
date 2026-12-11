@@ -1,5 +1,6 @@
 // Real end-to-end: 3 separate browsers play through the real UI over real Supabase (+WebRTC).
-// Usage: node tests/e2e/ui-match.mjs   (screenshots -> test-results/)
+// Usage: node tests/e2e/ui-match.mjs [gameId,gameId,...] [bots]   (screenshots -> test-results/)
+// Default: the hidden debug-tap game, 2 rounds, no bots.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -40,16 +41,25 @@ try {
   await shot(host, 'e2e-lobby-host');
   for (const p of players) await p.getByRole('button', { name: 'Ich bin bereit' }).click();
   await sleep(1500);
-  // no real games yet -> play the hidden debug game
-  await host.evaluate(() => window.__s.updateSettings({ gameIds: ['debug-tap'], rounds: 2, order: 'custom' }));
+  const games = (process.argv[2] || 'debug-tap,debug-tap').split(',');
+  const bots = Number(process.argv[3] || 0);
+  for (let b = 0; b < bots; b++) await host.evaluate(() => window.__s.host({ a: 'addBot' }));
+  await host.evaluate((g) => window.__s.updateSettings({ gameIds: g, rounds: g.length, order: 'fixed', skipIntros: g.length > 2, practice: g.length <= 2, duration: g.length > 2 ? 'short' : 'normal' }), games);
   await sleep(800);
   await host.getByRole('button', { name: /Los geht/ }).click();
-  const deadline = Date.now() + 120000;
-  let lastPhase = '', i = 0;
+  const deadline = Date.now() + 60000 + games.length * 90000;
+  let lastPhase = '', i = 0, playShot = 0;
   while (Date.now() < deadline) {
     const ph = await host.evaluate(() => window.__s.state.phase);
-    if (ph !== lastPhase) { console.log('phase', ph); lastPhase = ph; await sleep(700); /* let the screen wipe finish, else the shot shows its coloured bars */ await shot(players[0], `e2e-${String(++i).padStart(2, '0')}-${ph}`); }
-    if (ph === 'playing') for (const p of players) await p.mouse.click(195, 500).catch(() => {});
+    const gid = await host.evaluate(() => window.__s.state.playlist[window.__s.state.round]);
+    if (ph !== lastPhase) { console.log('phase', ph, ph === 'playing' ? gid : ''); lastPhase = ph; playShot = ph === 'playing' ? Date.now() + 6000 : 0; await sleep(700); /* let the screen wipe finish, else the shot shows its coloured bars */ await shot(players[0], `e2e-${String(++i).padStart(2, '0')}-${ph}`); }
+    if (playShot && Date.now() > playShot) { playShot = 0; await shot(players[0], `e2e-game-${gid}`); }
+    if (ph === 'playing') for (const p of players) {
+      // random human-ish input: taps all over the play area + arrow keys + space
+      const vp = p.viewportSize();
+      await p.mouse.click(30 + Math.random() * (vp.width - 130), 120 + Math.random() * (vp.height - 200)).catch(() => {});
+      await p.keyboard.press(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'][Math.floor(Math.random() * 4)]).catch(() => {});
+    }
     if (ph === 'final') break;
     await sleep(250);
   }

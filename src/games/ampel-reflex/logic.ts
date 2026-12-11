@@ -77,12 +77,5 @@ export function botPlan(rng: Rng, difficulty: 1 | 2 | 3): number | null {
   return Math.max(MIN_REACTION_MS + 20, Math.round(b.mean + gauss * b.sd));
 }
 
-/** Rank by score; ties share a place (1,1,3). */
-export function rankByScore(scores: Record<string, number>, higherIsBetter = true) {
-  const ids = Object.keys(scores).sort((a, b) => (higherIsBetter ? scores[b] - scores[a] : scores[a] - scores[b]));
-  return ids.map((playerId, i) => {
-    let place = i + 1;
-    for (let j = i - 1; j >= 0 && scores[ids[j]] === scores[playerId]; j--) place = j + 1;
-    return { playerId, place, score: scores[playerId] };
-  });
-}
+import { rankByScore } from '../../core/ranking';
+export { rankByScore }; // shared helper (ties share a place)

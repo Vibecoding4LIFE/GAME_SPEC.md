@@ -36,7 +36,7 @@ const HELLO_RETRY_MS = 1000;
 const JOIN_TIMEOUT_MS = 8000;
 const PRESENCE_WAIT_MS = 3000;
 const PEER_WAIT_MS = 5000;
-const INPUT_QUEUE_MAX = 8;
+const INPUT_QUEUE_MAX = 256;   // safety cap only; inputs are batched, not dropped
 const P2P_INPUT_HZ = 15;
 
 export class JoinDeniedError extends Error {
@@ -50,7 +50,7 @@ export class RoomNotFoundError extends Error {
   }
 }
 
-const TO_HOST_TYPES = new Set(['hello', 'ready', 'profile', 'react', 'in', 'skip', 'ping', 'bye', 'start', 'host']);
+const TO_HOST_TYPES = new Set(['hello', 'ready', 'profile', 'react', 'in', 'inb', 'skip', 'ping', 'bye', 'start', 'host']);
 
 type Listeners = { [K in keyof SessionEvents]: Set<SessionEvents[K]> };
 
@@ -138,7 +138,8 @@ class RoomSession implements Session {
     this.sendToHost({ t: 'start' });
   }
 
-  /** Rate limited (15/s on p2p, the host-assigned budget on relay); keeps the newest 8 pending inputs. */
+  /** Rate limited (15 msgs/s on p2p, the host-assigned budget on relay). Pending inputs are batched into one
+   *  reliable message per slot, so nothing is lost even at 1 msg/s on a crowded relay. */
   sendGameInput(d: unknown): void {
     if (this.engine) return this.engine.handle(this.me, { t: 'in', d, s: ++this.inputSeq });
     this.inputQueue.push(d);
@@ -369,7 +370,7 @@ class RoomSession implements Session {
       return;
     }
     this.lastInputAt = this.nowFn();
-    this.sendToHost({ t: 'in', d: this.inputQueue.shift(), s: ++this.inputSeq });
+    this.sendToHost({ t: 'inb', ds: this.inputQueue.splice(0), s: ++this.inputSeq });
     this.pumpInput();
   }
 

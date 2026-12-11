@@ -31,14 +31,8 @@ export const arenaSize = (players: number): number => 22 + 2 * Math.max(1, playe
 /** Cells per second; `progress` 0..1 of the round (the game gets a bit faster). */
 export const cellsPerSec = (speed: 1 | 2 | 3, progress: number): number => [7, 8.5, 10][speed - 1] * (1 + 0.25 * Math.min(1, Math.max(0, progress)));
 
-export function rankByScore(scores: Record<string, number>, higherIsBetter = true) {
-  const ids = Object.keys(scores).sort((a, b) => (higherIsBetter ? scores[b] - scores[a] : scores[a] - scores[b]));
-  return ids.map((playerId, i) => {
-    let place = i + 1;
-    for (let j = i - 1; j >= 0 && scores[ids[j]] === scores[playerId]; j--) place = j + 1;
-    return { playerId, place, score: scores[playerId] };
-  });
-}
+import { rankByScore } from '../../core/ranking';
+export { rankByScore }; // shared helper (ties share a place)
 
 export interface Snake {
   id: PlayerId;

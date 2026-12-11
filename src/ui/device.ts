@@ -48,8 +48,9 @@ export function createGameCanvas(el: HTMLElement, disposers: (() => void)[]): Ga
   const ctx = canvas.getContext('2d')!;
   let w = 1, hh = 1;
   const resize = () => {
-    const r = el.getBoundingClientRect();
-    w = Math.max(1, r.width); hh = Math.max(1, r.height);
+    // clientWidth/Height = layout size, unaffected by CSS transforms (the stage animates in with a scale/translate,
+    // which made getBoundingClientRect() report ~2 % too small and no ResizeObserver fired afterwards).
+    w = Math.max(1, el.clientWidth); hh = Math.max(1, el.clientHeight);
     const d = dprFor();
     canvas.width = Math.round(w * d); canvas.height = Math.round(hh * d);
     canvas.style.width = `${w}px`; canvas.style.height = `${hh}px`;

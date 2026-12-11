@@ -12,7 +12,8 @@ import type { Envelope, SigMsg } from './protocol';
 export const ICE_SERVERS: RTCIceServer[] = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 
 /** Message types that are fine to lose and benefit from the unordered channel. */
-const FAST_TYPES = new Set(['snap', 'in']);
+// Only snapshots go unreliable: a newer one always supersedes a lost one. Inputs/progress must never be lost.
+const FAST_TYPES = new Set(['snap']);
 
 export interface WebRtcCallbacks {
   sendSignal(to: PlayerId, sig: Omit<SigMsg, 't'>): void;
