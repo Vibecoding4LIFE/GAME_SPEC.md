@@ -148,6 +148,7 @@ export class App {
   private attach(s: Session): void {
     this.endSession();
     this.session = s;
+    if (new URLSearchParams(location.search).has("debug")) (window as unknown as { __s?: Session }).__s = s; // test/debug hook
     this.rerender = null;
     if (!isMock()) history.replaceState(null, '', inviteUrl(s.code));
     this.offs.push(

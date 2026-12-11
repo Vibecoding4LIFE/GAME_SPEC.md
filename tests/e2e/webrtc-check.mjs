@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // preinstalled globally
 import { spawn } from 'node:child_process';
 const port = 5181;
-const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--bypass-lock'], { stdio: 'pipe' });
+const vite = spawn('node_modules/.bin/vite', [ '--port', String(port), '--strictPort', '--bypass-lock'], { stdio: 'pipe' });
 await new Promise((r) => { vite.stdout.on('data', (d) => String(d).includes('Local') && r()); vite.stderr.on('data', (d) => process.stderr.write(d)); });
 console.log('vite up');
 const url = `http://localhost:${port}/tests/e2e/net-harness.html`;

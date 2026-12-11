@@ -9,8 +9,9 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "e2e": "node tests/e2e/run.mjs",
-    "smoke:net": "node tests/e2e/run-smoke.mjs"
+    "e2e": "node tests/e2e/ui-match.mjs",
+    "smoke:net": "node tests/e2e/run-smoke.mjs",
+    "e2e:webrtc": "node tests/e2e/webrtc-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
